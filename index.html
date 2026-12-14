@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#EAE4D7" />
+  <title>PROJECT: HORMAO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-beige: #EAE4D7;
+      --surface-glass: rgba(255, 253, 249, 0.72);
+      --surface-solid: #F7F4ED;
+      --charcoal: #222222;
+      --charcoal-muted: #5C5954;
+      --crimson: #C83E3B;
+      --emerald: #45B874;
+      --hairline: rgba(34, 34, 34, 0.08);
+      --pink-bg: #F5E6E8;
+      --pink-accent: #E87A90;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #DDD6C7;
+      color: var(--charcoal);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-mono-ui {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Authentic Minimalist Smartphone Viewport */
+    .device-shell {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      background-color: var(--bg-beige);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      body {
+        padding: 20px;
+      }
+      .device-shell {
+        width: 404px;
+        height: 844px;
+        max-height: 94dvh;
+        border-radius: 42px;
+        box-shadow:
+          0 30px 70px -15px rgba(34, 34, 34, 0.25),
+          0 0 0 1px rgba(34, 34, 34, 0.12);
+      }
+    }
+
+    /* Subtle Wallpaper Layers */
+    .wallpaper-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphic Widget Surface (OneUI / iOS Minimalist) */
+    .widget-glass {
+      background: rgba(252, 250, 245, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 20px rgba(34, 34, 34, 0.04);
+    }
+
+    .widget-pink-glass {
+      background: rgba(255, 247, 249, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(232, 122, 144, 0.28);
+      box-shadow: 0 6px 24px rgba(200, 62, 59, 0.05);
+    }
+
+    /* Custom Scrollbar */
+    .clean-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .clean-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: rgba(34, 34, 34, 0.16);
+      border-radius: 999px;
+    }
+
+    /* Screen Transitions */
+    .os-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.985);
+      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .os-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Delicate Star & Heart Burst Particles */
+    @keyframes particleDrift {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    .tap-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      line-height: 1;
+      animation: particleDrift 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Bottom Blur Scrim for Treasure Cards */
+    .treasure-frosted-footer {
+      background: linear-gradient(
+        to top,
+        rgba(24, 23, 22, 0.86) 0%,
+        rgba(24, 23, 22, 0.52) 65%,
+        rgba(24, 23, 22, 0) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Selectable Prompt Text */
+    .prompt-selectable {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device-shell" id="deviceShell">
+
+    <!-- Android / OneUI Top Status Bar -->
+    <header class="relative z-40 flex items-center justify-between px-6 pt-3.5 pb-1.5 text-[11px] font-medium text-[#222222] shrink-0">
+      <div class="flex items-center gap-1.5">
+        <span id="topClock" class="font-semibold tracking-tight">1:04</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#45B874]"></span>
+      </div>
+      <div class="flex items-center gap-2 text-[#222222]/80">
+        <span class="font-mono-ui text-[9px] tracking-wider uppercase">5G</span>
+        <!-- Signal Bars -->
+        <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="1" y="10" width="2.2" height="5" rx="0.6"/>
+          <rect x="4.8" y="7.5" width="2.2" height="7.5" rx="0.6"/>
+          <rect x="8.6" y="4.5" width="2.2" height="10.5" rx="0.6"/>
+          <rect x="12.4" y="1.5" width="2.2" height="13.5" rx="0.6"/>
+        </svg>
+        <!-- Minimal Battery Pill -->
+        <div class="w-5 h-2.5 rounded-[3px] border border-[#222222]/60 p-[1.5px] flex items-center">
+          <div class="w-4/5 h-full bg-[#222222] rounded-[1px]"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport Container -->
+    <main class="relative flex-1 w-full overflow-hidden">
+
+      <!-- ===============================================================
+           1. LOCK SCREEN
+      =============================================================== -->
+      <section id="view-lock" class="os-screen active z-30">
+        <img id="lockBgImg" src="" alt="" class="wallpaper-layer opacity-40 transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#EAE4D7]/80 via-[#EAE4D7]/55 to-[#EAE4D7]/90 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col justify-between h-full px-7 pt-10 pb-12 text-center">
+          <!-- Minimal Lock Clock & Date -->
+          <div class="flex flex-col items-center">
+            <svg class="w-4 h-4 text-[#222222]/70 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2.5"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <div id="lockBigTime" class="text-[54px] font-light tracking-tight text-[#222222] leading-none">
+              01:04
+            </div>
+            <p id="lockDateStr" class="mt-2 text-xs font-medium tracking-wide text-[#5C5954]">
+              Tue, Dec 15 · ARCHIVE OS
+            </p>
+          </div>
+
+          <!-- Center Title: PROJECT: (Charcoal) + HORMAO (#45B874) -->
+          <div class="my-auto">
+            <p class="font-mono-ui text-[10px] tracking-[0.22em] text-[#5C5954] uppercase mb-2">
+              PERSONAL DIRECTORY
+            </p>
+            <h1 class="text-[42px] font-extrabold tracking-tight leading-[1.02]">
+              <span class="block text-[#222222]">PROJECT:</span>
+              <span class="block text-[#45B874]">HORMAO</span>
+            </h1>
+          </div>
+
+          <!-- Bottom Glassmorphic Unlock Pill: PRESS (Charcoal) + to OPEN (#C83E3B) -->
+          <div class="flex flex-col items-center">
+            <button
+              type="button"
+              onclick="unlockDevice()"
+              class="widget-glass px-8 py-4 rounded-full active:scale-[0.97] transition-all cursor-pointer flex items-center justify-center gap-2 text-sm font-bold tracking-[0.14em]"
+            >
+              <span class="text-[#222222]">PRESS</span>
+              <span class="text-[#C83E3B]">to OPEN</span>
+            </button>
+            <span class="mt-3 text-[10px] text-[#5C5954]/80 tracking-wider">
+              Tap to unlock
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           2. HOME SCREEN (OneUI / Android Minimalist Widget Setup)
+      =============================================================== -->
+      <section id="view-home" class="os-screen z-20">
+        <img id="homeBgImg" src="" alt="" class="wallpaper-layer opacity-25 transition-opacity duration-500" />
+
+        <div class="relative z-10 flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 flex flex-col justify-between gap-4">
+
+          <!-- Top Widget Cluster (Inspired by Reference Screenshot) -->
+          <div class="grid grid-cols-12 gap-3.5 items-stretch">
+            <!-- Left: Large Rounded-Square Gallery Photo Widget -->
+            <div
+              onclick="navigateTo('cortisol')"
+              class="col-span-7 aspect-square rounded-[28px] overflow-hidden relative bg-[#DFD8C8] shadow-[0_8px_24px_rgba(34,34,34,0.07)] cursor-pointer active:scale-[0.98] transition"
+            >
+              <img
+                id="homeGalleryWidgetImg"
+                src=""
+                alt="Home Photo Widget"
+                class="w-full h-full object-cover"
+              />
+              <div id="homeGalleryFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-mono-ui text-[10px] text-[#5C5954]">images/home-widget.jpg</span>
+              </div>
+              <div class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#222222]/55 backdrop-blur-md text-[10px] font-medium text-white">
+                010 · Cortisol
+              </div>
+            </div>
+
+            <!-- Right: Mini 3x3 App Folder Grids + Minimal Status Widget -->
+            <div class="col-span-5 flex flex-col justify-between gap-3">
+              <!-- Top Mini Folder Widget with Crimson Badge '010' -->
+              <div class="relative widget-glass rounded-[22px] p-2.5">
+                <span class="absolute -top-1.5 -right-1 px-1.5 py-0.5 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[9px] font-bold shadow-xs">
+                  010
+                </span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <span class="aspect-square rounded-[5px] bg-[#45B874]/80"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#222222]/75"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#C83E3B]/80"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#222222]/25"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#45B874]/45"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#222222]/50"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#C83E3B]/45"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#222222]/20"></span>
+                  <span class="aspect-square rounded-[5px] bg-[#45B874]/90"></span>
+                </div>
+              </div>
+
+              <!-- Minimal Weather / Status Widget -->
+              <div class="widget-glass rounded-[22px] p-3 flex flex-col justify-between flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-semibold text-[#222222] leading-none">21°</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#45B874]"></span>
+                </div>
+                <div class="mt-2">
+                  <p class="font-mono-ui text-[9.5px] font-semibold text-[#222222] tracking-tight">HORMAO · ONLINE</p>
+                  <p class="text-[9.5px] text-[#5C5954] truncate mt-0.5">Seoul · Archive</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle: Glassmorphic Google-Style Search Bar Pill -->
+          <div class="widget-glass rounded-full px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-extrabold text-sm text-[#45B874]">G</span>
+              <span class="text-xs text-[#5C5954] truncate">Search PROJECT: HORMAO...</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-[#5C5954] shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Lower Section: 4 Core App Icons (Minimal OneUI Style) -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between px-1 mb-2.5">
+              <span class="font-mono-ui text-[10px] font-medium tracking-wider text-[#5C5954] uppercase">APPLICATIONS</span>
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#222222]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#222222]/25"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2.5">
+              <!-- APP 1: Cortisol (Rounded square with subtle light-emerald star) -->
+              <button
+                type="button"
+                onclick="navigateTo('cortisol')"
+                class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <div class="w-[62px] h-[62px] rounded-[20px] bg-[#E5F3EB] border border-[#45B874]/30 shadow-xs flex items-center justify-center group-hover:bg-[#DCF0E4] transition">
+                  <svg class="w-7 h-7 text-[#45B874]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#222222] tracking-tight">Cortisol</span>
+              </button>
+
+              <!-- APP 2: CHARACTERS (Minimal Memo / Notes App Icon) -->
+              <button
+                type="button"
+                onclick="navigateTo('characters')"
+                class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <div class="w-[62px] h-[62px] rounded-[20px] widget-glass flex items-center justify-center group-hover:bg-white/90 transition">
+                  <svg class="w-6 h-6 text-[#222222]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="3" width="14" height="18" rx="3"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="9" y1="12" x2="15" y2="12"/>
+                    <line x1="9" y1="16" x2="12.5" y2="16" stroke="#45B874"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#222222] tracking-tight">CHARACTERS</span>
+              </button>
+
+              <!-- APP 3: PAIR (Clean Minimal Heart Icon) -->
+              <button
+                type="button"
+                onclick="navigateTo('pair')"
+                class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <div class="w-[62px] h-[62px] rounded-[20px] bg-[#F8E7EA] border border-[#E87A90]/30 shadow-xs flex items-center justify-center group-hover:bg-[#F5DCE1] transition">
+                  <svg class="w-6 h-6 text-[#C83E3B]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 20.25s-7-4.45-8.8-8.7C1.9 8.4 4.1 5.25 7.3 5.25c1.9 0 3.55.95 4.7 2.45 1.15-1.5 2.8-2.45 4.7-2.45 3.2 0 5.4 3.15 4.1 6.3-1.8 4.25-8.8 8.7-8.8 8.7z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#222222] tracking-tight">PAIR</span>
+              </button>
+
+              <!-- APP 4: TREASURE (Minimal Pirate Compass / Chest Icon) -->
+              <button
+                type="button"
+                onclick="navigateTo('treasure')"
+                class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <div class="w-[62px] h-[62px] rounded-[20px] widget-glass flex items-center justify-center group-hover:bg-white/90 transition">
+                  <svg class="w-6 h-6 text-[#222222]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="#C83E3B" stroke="#C83E3B" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#222222] tracking-tight">TREASURE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Dock Pill -->
+          <div class="widget-glass rounded-[24px] px-5 py-2.5 flex items-center justify-between">
+            <button type="button" onclick="navigateTo('cortisol')" class="text-xs font-semibold text-[#45B874] cursor-pointer">● 010</button>
+            <button type="button" onclick="navigateTo('characters')" class="text-xs font-medium text-[#222222]/80 cursor-pointer">15 CHARS</button>
+            <button type="button" onclick="navigateTo('pair')" class="text-xs font-medium text-[#C83E3B] cursor-pointer">♥ PAIRS</button>
+            <button type="button" onclick="lockDevice()" class="font-mono-ui text-[10px] text-[#5C5954] cursor-pointer">LOCK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           3. CORTISOL APP (WHO is Cortisol + Star Burst on Tap)
+      =============================================================== -->
+      <section id="view-cortisol" class="os-screen z-20" onclick="burstStars(event)">
+        <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 space-y-3.5">
+          <!-- Minimal App Header -->
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <p class="font-mono-ui text-[10px] tracking-widest text-[#45B874] uppercase">PROFILE // 010</p>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">
+                WHO is <span class="text-[#45B874]">Cortisol</span>
+              </h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#C83E3B] text-white text-[11px] font-bold tracking-tight">
+              ! 미성년자 !
+            </span>
+          </div>
+
+          <!-- Top Profile Widget Card -->
+          <div class="widget-glass rounded-[28px] p-4">
+            <div class="grid grid-cols-12 gap-3.5 items-stretch">
+              <!-- Square Rounded Profile Photo -->
+              <div class="col-span-5">
+                <div class="relative w-full aspect-square rounded-[20px] bg-[#DFD8C8] overflow-hidden flex items-center justify-center">
+                  <img
+                    id="cortisolAvatarImg"
+                    src=""
+                    alt="Cortisol"
+                    class="w-full h-full object-cover"
+                  />
+                  <span id="cortisolAvatarFallback" class="hidden font-mono-ui text-[9px] text-[#5C5954] text-center px-2">
+                    images/profile.jpg
+                  </span>
+                </div>
+              </div>
+
+              <!-- Right Side: Name & Social Link Pills -->
+              <div class="col-span-7 flex flex-col justify-between gap-2">
+                <div>
+                  <span class="font-mono-ui text-[9.5px] text-[#5C5954] uppercase">SUBJECT</span>
+                  <div class="text-base font-bold text-[#222222] leading-tight">
+                    코르티솔 <span class="text-xs font-normal text-[#5C5954]">Cortisol</span>
+                  </div>
+                </div>
+
+                <!-- X / Twitter Link Pill -->
+                <a
+                  id="cortisolXLink"
+                  href="https://x.com/c0rt1s0ll?s=11"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#222222] text-[#F7F4ED] text-xs font-medium active:scale-[0.98] transition"
+                >
+                  <span class="truncate"><span class="text-[#45B874] font-bold mr-1">@</span><span id="cortisolXHandle">c0rt1s0ll</span></span>
+                  <span class="font-mono-ui text-[10px] opacity-70">X ↗</span>
+                </a>
+
+                <!-- Discord Link Pill -->
+                <a
+                  id="cortisolDcLink"
+                  href="https://www.discord.com/users/1572646077356576900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#45B874]/18 text-[#222222] text-xs font-semibold active:scale-[0.98] transition"
+                >
+                  <span class="truncate text-[#222222]"><span class="text-[#45B874] font-bold mr-1">●</span><span id="cortisolDcHandle">c0rt1s0ll</span></span>
+                  <span class="font-mono-ui text-[10px] text-[#45B874] font-bold">DISCORD ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Blank Memo Widget Card (Left clean for user's bio) -->
+          <div class="widget-glass rounded-[28px] p-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#222222]/8">
+              <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#5C5954]">ABOUT ME // NOTES</span>
+              <span class="font-mono-ui text-[9.5px] text-[#45B874]">✦ Tap anywhere</span>
+            </div>
+            <div
+              id="cortisolBioContent"
+              class="w-full min-h-[200px] rounded-2xl bg-white/45 p-3.5 text-[13px] leading-relaxed text-[#222222] whitespace-pre-wrap"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           4. CHARACTERS APP (3 cols x 5 rows = 15 Characters)
+      =============================================================== -->
+      <section id="view-characters" class="os-screen z-20">
+        <div class="flex-1 clean-scroll overflow-y-auto px-4 pt-3 pb-6">
+          <!-- Minimal Header -->
+          <div class="flex items-end justify-between px-1 mb-3.5">
+            <div>
+              <p class="font-mono-ui text-[10px] tracking-widest text-[#45B874] uppercase">ARCHIVE // 15 UNITS</p>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">CHARACTERS</h2>
+            </div>
+            <span class="font-mono-ui text-[10px] text-[#5C5954] px-2.5 py-1 rounded-full widget-glass">
+              Tap to copy prompt
+            </span>
+          </div>
+
+          <!-- 3 Columns x 5 Rows Scrollable Grid -->
+          <div id="charGridContainer" class="grid grid-cols-3 gap-2.5">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           5. PAIR APP (Soft Blush-Pink Theme + Heart Particles + Carousel)
+      =============================================================== -->
+      <section id="view-pair" class="os-screen bg-[#F5E6E8] z-20" onclick="burstHearts(event)">
+        <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 flex flex-col justify-between gap-3">
+          <!-- Header -->
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <p class="font-mono-ui text-[10px] tracking-widest text-[#E87A90] uppercase">COUPLE ARCHIVE</p>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#222222] flex items-center gap-1.5">
+                PAIR <span class="text-[#C83E3B] text-base">♥</span>
+              </h2>
+            </div>
+            <!-- Page Dots & Counter -->
+            <div class="flex items-center gap-2">
+              <div id="pairDotsWrap" class="flex items-center gap-1"></div>
+              <span id="pairIndexPill" class="font-mono-ui text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/80 text-[#C83E3B]">
+                1 / 3
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Pair Widget Card -->
+          <div class="widget-pink-glass rounded-[30px] p-4 flex-1 flex flex-col justify-between gap-3.5">
+            <div>
+              <!-- Pair Code & Couple Names -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="pairCodeTag" class="px-3 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[11px] font-bold tracking-wide">
+                  INHEX
+                </span>
+                <span id="pairNamesLabel" class="text-sm font-bold text-[#222222]">
+                  나정욱 × 민하린
+                </span>
+              </div>
+
+              <!-- Tappable Rounded-Square Couple Photo Widget -->
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openPairModal()"
+                class="group relative w-full aspect-[4/3] rounded-[22px] bg-[#EDD7DC] overflow-hidden block cursor-pointer focus:outline-none"
+              >
+                <img
+                  id="pairImageEl"
+                  src=""
+                  alt="Pair Artwork"
+                  class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <div id="pairImageFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <span class="text-[#E87A90] text-lg mb-1">♥</span>
+                  <span id="pairFallbackPath" class="font-mono-ui text-[10px] text-[#5C5954]">images/pair-01.jpg</span>
+                </div>
+                <span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-[#222222]/65 backdrop-blur-md text-white font-mono-ui text-[10px] font-medium">
+                  Tap photo for prompt
+                </span>
+              </button>
+
+              <!-- Narrative / Story Card Space -->
+              <div class="mt-3.5">
+                <div class="flex items-center justify-between mb-1.5 px-0.5">
+                  <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#E87A90]">NARRATIVE // 서사</span>
+                  <span class="font-mono-ui text-[9px] text-[#5C5954]">♥ Tap screen</span>
+                </div>
+                <div
+                  id="pairNarrativeBox"
+                  class="w-full min-h-[92px] rounded-2xl bg-white/65 p-3 text-xs leading-relaxed text-[#222222] whitespace-pre-wrap"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Horizontal Carousel Controls -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); switchPair(-1)"
+                class="py-2.5 px-4 rounded-2xl bg-white/80 hover:bg-white text-xs font-semibold text-[#222222] active:scale-[0.97] transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>‹</span> PREV
+              </button>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); switchPair(1)"
+                class="py-2.5 px-4 rounded-2xl bg-[#C83E3B] text-white text-xs font-semibold active:scale-[0.97] transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                NEXT <span>›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           6. TREASURE APP (2 cols x 3 rows Mutuals / Friends Gallery)
+      =============================================================== -->
+      <section id="view-treasure" class="os-screen z-20">
+        <div class="flex-1 clean-scroll overflow-y-auto px-4 pt-3 pb-6">
+          <!-- Minimal Header -->
+          <div class="flex items-end justify-between px-1 mb-3.5">
+            <div>
+              <p class="font-mono-ui text-[10px] tracking-widest text-[#C83E3B] uppercase">TREASURE // CREW</p>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">TREASURE</h2>
+            </div>
+            <span class="text-[11px] font-medium text-[#5C5954]">사진을 눌러 방문하기</span>
+          </div>
+
+          <!-- 2 Columns x 3 Rows Grid -->
+          <div id="treasureGridContainer" class="grid grid-cols-2 gap-3">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===============================================================
+         AUTHENTIC BOTTOM ANDROID NAVIGATION BAR (≡  |  ○  |  <)
+    =============================================================== -->
+    <nav
+      id="androidNavBar"
+      class="hidden relative z-40 h-12 px-10 bg-[#EAE4D7]/85 backdrop-blur-md border-t border-[#222222]/8 items-center justify-between shrink-0"
+      aria-label="System Navigation"
+    >
+      <!-- 1) Recent / Quick App Menu (≡) -->
+      <button
+        type="button"
+        onclick="toggleQuickMenu()"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/75 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        title="App Switcher"
+        aria-label="Recent Apps"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="5" y1="6" x2="5" y2="18"/>
+          <line x1="12" y1="6" x2="12" y2="18"/>
+          <line x1="19" y1="6" x2="19" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- 2) Home Circle (○) -->
+      <button
+        type="button"
+        onclick="goHome()"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/85 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        title="Home Screen"
+        aria-label="Home"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <rect x="5.5" y="5.5" width="13" height="13" rx="5.5"/>
+        </svg>
+      </button>
+
+      <!-- 3) Back Chevron (<) -->
+      <button
+        type="button"
+        onclick="goBack()"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/75 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        title="Back"
+        aria-label="Back"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- ===============================================================
+         QUICK APP SWITCHER SHEET (Triggered by ≡ button)
+    =============================================================== -->
+    <div
+      id="quickSwitcherSheet"
+      class="hidden absolute inset-0 z-50 bg-[#222222]/35 backdrop-blur-xs flex items-end justify-center p-3 pb-14"
+      onclick="if(event.target === this) closeQuickMenu()"
+    >
+      <div class="w-full widget-glass rounded-[28px] p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#5C5954]">QUICK SWITCH // TOC</span>
+          <button type="button" onclick="closeQuickMenu()" class="text-xs text-[#5C5954] px-2 py-0.5 cursor-pointer">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeQuickMenu(); navigateTo('cortisol')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+            <span>Cortisol</span><span class="text-[#45B874]">✦</span>
+          </button>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('characters')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+            <span>CHARACTERS</span><span class="font-mono-ui text-[10px] text-[#5C5954]">15</span>
+          </button>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('pair')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+            <span>PAIR</span><span class="text-[#C83E3B]">♥</span>
+          </button>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('treasure')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+            <span>TREASURE</span><span class="font-mono-ui text-[10px] text-[#5C5954]">06</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===============================================================
+         BOTTOM SHEET MODAL: CHARACTER PROMPT (APPEARANCE & OUTFIT)
+    =============================================================== -->
+    <div
+      id="charSheetModal"
+      class="hidden absolute inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-end justify-center p-2.5"
+      onclick="if(event.target === this) closeCharSheet()"
+    >
+      <div class="w-full max-h-[82%] rounded-[30px] bg-[#F7F4ED] shadow-2xl flex flex-col overflow-hidden">
+        <!-- Sheet Handle & Header -->
+        <div class="pt-2.5 pb-3 px-5 border-b border-[#222222]/8 shrink-0">
+          <div class="w-9 h-1 rounded-full bg-[#222222]/15 mx-auto mb-3"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <img id="sheetCharThumb" src="" alt="" class="w-10 h-10 rounded-xl object-cover bg-[#DFD8C8]" />
+              <div>
+                <span id="sheetCharCode" class="font-mono-ui text-[10px] font-semibold text-[#45B874] block">CHAR 1</span>
+                <h3 id="sheetCharTitle" class="text-base font-bold text-[#222222] leading-tight">티솔</h3>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="closeCharSheet()"
+              class="w-8 h-8 rounded-full bg-[#222222]/8 text-[#222222] text-xs font-bold flex items-center justify-center cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Sheet Body -->
+        <div class="p-4 overflow-y-auto clean-scroll space-y-3.5">
+          <!-- APPEARANCE -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-ui text-[11px] font-bold text-[#222222]">APPEARANCE</span>
+              <button
+                type="button"
+                onclick="copyTextFromId('sheetAppearanceBox', this)"
+                class="px-3 py-1 rounded-full bg-[#45B874] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+              >
+                COPY
+              </button>
+            </div>
+            <div
+              id="sheetAppearanceBox"
+              class="prompt-selectable p-3 rounded-2xl bg-white/80 font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
+            ></div>
+          </div>
+
+          <!-- OUTFIT -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-ui text-[11px] font-bold text-[#222222]">OUTFIT</span>
+              <button
+                type="button"
+                onclick="copyTextFromId('sheetOutfitBox', this)"
+                class="px-3 py-1 rounded-full bg-[#45B874] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+              >
+                COPY
+              </button>
+            </div>
+            <div
+              id="sheetOutfitBox"
+              class="prompt-selectable p-3 rounded-2xl bg-white/80 font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===============================================================
+         BOTTOM SHEET MODAL: PAIR PROMPT COPY
+    =============================================================== -->
+    <div
+      id="pairSheetModal"
+      class="hidden absolute inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-end justify-center p-2.5"
+      onclick="if(event.target === this) closePairModal()"
+    >
+      <div class="w-full max-h-[75%] rounded-[30px] bg-[#FFF7F9] shadow-2xl flex flex-col overflow-hidden">
+        <div class="pt-2.5 pb-3 px-5 border-b border-[#E87A90]/20 shrink-0">
+          <div class="w-9 h-1 rounded-full bg-[#E87A90]/30 mx-auto mb-3"></div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-mono-ui text-[10px] font-semibold text-[#E87A90] block">COUPLE PROMPT</span>
+              <h3 id="sheetPairHeading" class="text-base font-bold text-[#222222]">INHEX · 나정욱 × 민하린</h3>
+            </div>
+            <button
+              type="button"
+              onclick="closePairModal()"
+              class="w-8 h-8 rounded-full bg-[#E87A90]/15 text-[#222222] text-xs font-bold flex items-center justify-center cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 overflow-y-auto clean-scroll space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-ui text-[11px] font-bold text-[#222222]">PROMPT</span>
+            <button
+              type="button"
+              onclick="copyTextFromId('sheetPairPromptBox', this)"
+              class="px-3.5 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+            >
+              COPY PROMPT
+            </button>
+          </div>
+          <div
+            id="sheetPairPromptBox"
+            class="prompt-selectable p-3.5 rounded-2xl bg-white font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Floating Toast Notification -->
+    <div
+      id="osToast"
+      class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-[#222222] text-[#F7F4ED] font-mono-ui text-[11px] font-medium shadow-lg"
+    >
+      COPIED TO CLIPBOARD
+    </div>
+
+  </div>
+
+  <!-- ===============================================================
+       USER CONFIGURATION & OS LOGIC
+       ★ 이곳의 SITE_DATA 객체만 수정하면 모든 사진, 링크, 프롬프트가 반영됩니다.
+  =============================================================== -->
+  <script>
+    const SITE_DATA = {
+      // 로컬 이미지 폴더 경로 (GitHub 저장소의 images/ 폴더)
+      imageFolder: "images/",
+
+      // 1. 잠금화면 & 홈 화면 위젯 배경/사진
+      wallpapers: {
+        lockScreen: "lock-bg.jpg",       // images/lock-bg.jpg
+        homeScreen: "home-bg.jpg",       // images/home-bg.jpg (선택 사항)
+        homePhotoWidget: "home-widget.jpg" // images/home-widget.jpg (홈 화면 좌측 정사각형 위젯)
+      },
+
+      // 2. Cortisol 앱 (프로필 & SNS & 자기소개 빈칸)
+      cortisol: {
+        avatar: "profile.jpg",           // images/profile.jpg
+        twitterHandle: "c0rt1s0ll",
+        twitterUrl: "https://x.com/c0rt1s0ll?s=11",
+        discordHandle: "c0rt1s0ll",
+        discordUrl: "https://www.discord.com/users/1572646077356576900",
+        // 자기소개 글 칸 (비워두었으니 나중에 원하는 내용을 적으세요)
+        bio: ""
+      },
+
+      // 3. CHARACTERS 앱 (15명: 3열 × 5행)
+      characters: [
+        {
+          code: "CHAR 1",
+          name: "티솔",
+          image: "char-01.jpg",
+          appearance: "1girl, solo, mature female, slender, (minimalist black '010' number tattoo inked on left shoulder:1.3), (exposed left shoulder:1.2), fair white skin, half-lidded deep green eyes, a tired expressionless face, (multicolored hair, two-tone hair:1.3), (black lob with a thick white streak in the center front bangs:1.5), (white money-piece highlights on center bangs:1.4), (half-up short black ponytail on the crown:1.3), spiky layered anime hair texture, masterpiece, high quality",
+          outfit: "sleeveless light olive turtleneck crop top, brown jacket tied around waist, light browny olive shorts, adhesive bandage on left knee, white leg warmers, brown sneakers"
+        },
+        {
+          code: "CHAR 2",
+          name: "리보니",
+          image: "char-02.jpg",
+          appearance: "1girl, solo, mature female, pale skin, (soft white bob hair with messy front bangs:1.2), (bright light-blue eyes:1.2), (charming eye shape:1.2), (small 'X'-shaped black hairpins on the left side:1.3), (giant red ribbon tied behind the head:1.5), masterpiece, high quality",
+          outfit: "a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top"
+        },
+        {
+          code: "CHAR 3",
+          name: "미나리",
+          image: "char-03.jpg",
+          appearance: "1girl, solo, white hair, long hair, (white cat ears:1.5), (two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality",
+          outfit: "black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white socks, black leather loafers"
+        },
+        {
+          code: "CHAR 4",
+          name: "론",
+          image: "char-04.jpg",
+          appearance: "1boy, solo, mature male, (handsome pretty-boy:1.3), fair skin, (voluminous messy dark brown hair light brown bangs completely covering eyes:1.3), (eyes hidden behind bangs:1.3), (bloody red eyes:1.4), (wearing thin silver-rimmed rectangular glasses:1.5), (pair of small black demon horns on top of head:1.3), (a thin black demon tail:1.3), (white adhesive bandage on left cheek:1.2), two black hoop piercings on right earlobe, shy expression, masterpiece, high quality",
+          outfit: "white collared dress shirt, black slacks, white socks, polished black dress shoes"
+        },
+        {
+          code: "CHAR 5",
+          name: "로니",
+          image: "char-05.jpg",
+          appearance: "1boy, solo, mature boy, handsome pretty-boy demon, fair skin with faint cheek blush, (voluminous medium-brown hair with face-framing side locks and parted bangs:1.3), (red flower crown with green leaves on head:1.3), (thin black demon tail with arrow tip:1.3), black cross dangling earring on right ear, (sly white eyes:1.3)",
+          outfit: "fingerless black gloves, black-and-white raglan t-shirt layered over a crisp light grey collared dress shirt with collar peeking out, black ripped-knee jeans, white high-top sneakers"
+        },
+        {
+          code: "CHAR 6",
+          name: "소나타",
+          image: "char-06.jpg",
+          appearance: "1girl, solo, mature female, (handsome yet pretty female:1.3), (elf with long pointed ears:1.3), (messy layered wolf-cut medium-to-long hair with wispy flipped-out ends:1.4), (parted see-through bangs framing face:1.3), (bright light peach-orange hair:1.3), (sharp half-lidded eyes with muted dark red irises:1.3), (white adhesive bandage on right cheek:1.3), (long thin peach devil tail with heart-shaped tip:1.3), (cool and confident smirk:1.3), masterpiece, high quality",
+          outfit: "white collared dress shirt, black necktie, fitted black vest, tailored black slacks, polished black dress shoes"
+        },
+        {
+          code: "CHAR 7",
+          name: "네마짱",
+          image: "char-07.jpg",
+          appearance: "1girl, solo, mature female, slender, (ghost girl, nekomata:1.3), floating pale-blue ghostly wisps and glowing spirit orbs around, fair white skin, sleepy half-lidded red eyes, (single tiny cute fang peeking from mouth:1.3), light lavender-white hair, (high messy bun:1.3), (long side bangs framing face:1.2), (soft white cat ears:1.4), (fluffy white cat tails behind shoulders:1.3), (no legs, translucent wispy ectoplasm ghost tail fading into mist:1.4), masterpiece, high quality",
+          outfit: "(black off-shoulder mini dress with ruffled hem:1.3), (large white ruffled collar with white ribbon bow at neck:1.4), (heart-shaped chest cutout below collar:1.4), (black off-shoulder sleeves with wide white frilled cuffs:1.3), fluffy layered white tulle petticoat peeking out beneath hem, masterpiece, high quality"
+        },
+        {
+          code: "CHAR 8",
+          name: "한",
+          image: "char-08.jpg",
+          appearance: "[한 외형 프롬프트를 입력하세요]",
+          outfit: "[한 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 9",
+          name: "렌",
+          image: "char-09.jpg",
+          appearance: "[렌 외형 프롬프트를 입력하세요]",
+          outfit: "[렌 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 10",
+          name: "나정욱",
+          image: "char-10.jpg",
+          appearance: "[나정욱 외형 프롬프트를 입력하세요]",
+          outfit: "[나정욱 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 11",
+          name: "민하린",
+          image: "char-11.jpg",
+          appearance: "[민하린 외형 프롬프트를 입력하세요]",
+          outfit: "[민하린 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 12",
+          name: "명지안",
+          image: "char-12.jpg",
+          appearance: "[명지안 외형 프롬프트를 입력하세요]",
+          outfit: "[명지안 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 13",
+          name: "아숙",
+          image: "char-13.jpg",
+          appearance: "[아숙 외형 프롬프트를 입력하세요]",
+          outfit: "[아숙 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 14",
+          name: "세카하리 코네코",
+          image: "char-14.jpg",
+          appearance: "[세카하리 코네코 외형 프롬프트를 입력하세요]",
+          outfit: "[세카하리 코네코 의상 프롬프트를 입력하세요]"
+        },
+        {
+          code: "CHAR 15",
+          name: "핀",
+          image: "char-15.jpg",
+          appearance: "[핀 외형 프롬프트를 입력하세요]",
+          outfit: "[핀 의상 프롬프트를 입력하세요]"
+        }
+      ],
+
+      // 4. PAIR 앱 (3커플 가로 캐러셀 + 서사 + 프롬프트)
+      pairs: [
+        {
+          code: "INHEX",
+          couple: "나정욱 × 민하린",
+          image: "pair-01.jpg",
+          narrative: "여기에 나정욱 × 민하린 페어의 짧은 서사를 작성하세요.",
+          prompt: "[INHEX — 나정욱 × 민하린 페어 프롬프트를 입력하세요]"
+        },
+        {
+          code: "깊고",
+          couple: "한 × 렌",
+          image: "pair-02.jpg",
+          narrative: "여기에 한 × 렌 페어의 짧은 서사를 작성하세요.",
+          prompt: "[깊고 — 한 × 렌 페어 프롬프트를 입력하세요]"
+        },
+        {
+          code: "THE X 91HE",
+          couple: "성하람 × 서연화",
+          image: "pair-03.jpg",
+          narrative: "여기에 성하람 × 서연화 페어의 짧은 서사를 작성하세요.",
+          prompt: "[THE X 91HE — 성하람 × 서연화 페어 프롬프트를 입력하세요]"
+        }
+      ],
+
+      // 5. TREASURE 앱 (지인 6명: 2열 × 3행 그리드)
+      treasures: [
+        { name: "아히", handle: "@AHEE02_", image: "treasure-01.jpg", url: "https://sinahee.github.io/AHI/" },
+        { name: "유한", handle: "@defined__be", image: "treasure-02.jpg", url: "https://defined.luv3r.me/" },
+        { name: "허거덩", handle: "@ouoeeee0", image: "treasure-03.jpg", url: "https://kyoon040300-lab.github.io/ouoeeee/" },
+        { name: "월영", handle: "@_wolyeong_", image: "treasure-04.jpg", url: "https://wolyeong.luv3r.me/" },
+        { name: "누리", handle: "@kyy_pup", image: "treasure-05.jpg", url: "https://kyypup.luv3r.me/" },
+        { name: "영일", handle: "@0x206f", image: "treasure-06.jpg", url: "https://0x206f-archive.vercel.app" }
+      ]
+    };
+
+    // ===============================================================
+    // OS NAVIGATION & STATE
+    // ===============================================================
+    let navStack = ["lock"];
+    let activePairIdx = 0;
+
+    function syncClocks() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("topClock").textContent = `${Number(hh)}:${mm}`;
+      document.getElementById("lockBigTime").textContent = `${hh}:${mm}`;
+    }
+
+    function setScreen(screenId, recordHistory = true) {
+      document.querySelectorAll(".os-screen").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(`view-${screenId}`);
+      if (target) target.classList.add("active");
+
+      const navBar = document.getElementById("androidNavBar");
+      if (screenId === "lock") {
+        navBar.classList.add("hidden");
+        navBar.classList.remove("flex");
+      } else {
+        navBar.classList.remove("hidden");
+        navBar.classList.add("flex");
+      }
+
+      if (recordHistory && navStack[navStack.length - 1] !== screenId) {
+        navStack.push(screenId);
+      }
+    }
+
+    function unlockDevice() {
+      navStack = ["home"];
+      setScreen("home", false);
+    }
+
+    function lockDevice() {
+      navStack = ["lock"];
+      setScreen("lock", false);
+    }
+
+    function navigateTo(screenId) {
+      setScreen(screenId, true);
+    }
+
+    function goHome() {
+      if (navStack[navStack.length - 1] !== "home") {
+        setScreen("home", true);
+      }
+    }
+
+    function goBack() {
+      if (navStack.length > 1) {
+        navStack.pop();
+        const prev = navStack[navStack.length - 1];
+        setScreen(prev, false);
+      } else {
+        setScreen("home", false);
+      }
+    }
+
+    function toggleQuickMenu() {
+      document.getElementById("quickSwitcherSheet").classList.toggle("hidden");
+    }
+
+    function closeQuickMenu() {
+      document.getElementById("quickSwitcherSheet").classList.add("hidden");
+    }
+
+    // ===============================================================
+    // PARTICLE EFFECTS (Stars on Cortisol, Hearts on Pair)
+    // ===============================================================
+    function emitParticles(e, glyphs, palette) {
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const y = e.touches ? e.touches[0].clientY : e.clientY;
+      if (typeof x !== "number") return;
+
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement("span");
+        el.className = "tap-particle";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.color = palette[Math.floor(Math.random() * palette.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${12 + Math.random() * 10}px`;
+
+        const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
+        const radius = 28 + Math.random() * 40;
+        el.style.setProperty("--tx", `${Math.cos(angle) * radius}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * radius - 14}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 60}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 820);
+      }
+    }
+
+    function burstStars(e) {
+      emitParticles(e, ["✦", "★", "✧"], ["#45B874", "#C83E3B", "#222222"]);
+    }
+
+    function burstHearts(e) {
+      emitParticles(e, ["♥", "♡"], ["#C83E3B", "#E87A90", "#D95B72"]);
+    }
+
+    // ===============================================================
+    // CLIPBOARD COPY & TOAST
+    // ===============================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("osToast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 1300);
+    }
+
+    function copyTextFromId(elementId, btn) {
+      const content = document.getElementById(elementId).textContent;
+      const temp = document.createElement("textarea");
+      temp.value = content;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (_) {
+        if (navigator.clipboard) navigator.clipboard.writeText(content);
+      }
+      document.body.removeChild(temp);
+
+      const prevLabel = btn.textContent;
+      btn.textContent = "COPIED";
+      showToast("COPIED TO CLIPBOARD");
+      setTimeout(() => {
+        btn.textContent = prevLabel;
+      }, 1100);
+    }
+
+    // ===============================================================
+    // INITIALIZE VIEWS
+    // ===============================================================
+    function setupWallpapersAndProfile() {
+      const base = SITE_DATA.imageFolder;
+
+      // Wallpapers & Home Photo Widget
+      const lockImg = document.getElementById("lockBgImg");
+      lockImg.src = base + SITE_DATA.wallpapers.lockScreen;
+      lockImg.onerror = () => { lockImg.style.display = "none"; };
+
+      const homeBg = document.getElementById("homeBgImg");
+      homeBg.src = base + SITE_DATA.wallpapers.homeScreen;
+      homeBg.onerror = () => { homeBg.style.display = "none"; };
+
+      const homeWidget = document.getElementById("homeGalleryWidgetImg");
+      const homeFallback = document.getElementById("homeGalleryFallback");
+      homeWidget.src = base + SITE_DATA.wallpapers.homePhotoWidget;
+      homeWidget.onerror = () => {
+        homeWidget.style.display = "none";
+        homeFallback.classList.remove("hidden");
+      };
+
+      // Cortisol App
+      const c = SITE_DATA.cortisol;
+      const avatarEl = document.getElementById("cortisolAvatarImg");
+      const avatarFallback = document.getElementById("cortisolAvatarFallback");
+      avatarEl.src = base + c.avatar;
+      avatarEl.onerror = () => {
+        avatarEl.style.display = "none";
+        avatarFallback.classList.remove("hidden");
+      };
+
+      document.getElementById("cortisolXHandle").textContent = c.twitterHandle;
+      document.getElementById("cortisolXLink").href = c.twitterUrl;
+      document.getElementById("cortisolDcHandle").textContent = c.discordHandle;
+      document.getElementById("cortisolDcLink").href = c.discordUrl;
+      document.getElementById("cortisolBioContent").textContent = c.bio;
+    }
+
+    function renderCharacters() {
+      const container = document.getElementById("charGridContainer");
+      container.innerHTML = "";
+      const base = SITE_DATA.imageFolder;
+
+      SITE_DATA.characters.forEach((char, idx) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.onclick = () => openCharSheet(idx);
+        item.className =
+          "group widget-glass rounded-[20px] p-1.5 flex flex-col text-left active:scale-[0.96] transition cursor-pointer";
+
+        item.innerHTML = `
+          <div class="relative w-full aspect-square rounded-[15px] bg-[#DFD8C8] overflow-hidden mb-1.5 flex items-center justify-center">
+            <img
+              src="${base + char.image}"
+              alt="${char.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-mono-ui text-[8px] text-[#5C5954] text-center px-1 break-all">${char.image}</span>
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#222222]/60 backdrop-blur-xs text-white font-mono-ui text-[7.5px] font-medium">
+              ${char.code}
+            </span>
+          </div>
+          <div class="px-1 pb-0.5">
+            <p class="text-[11.5px] font-semibold text-[#222222] truncate">${char.name}</p>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function openCharSheet(idx) {
+      const char = SITE_DATA.characters[idx];
+      document.getElementById("sheetCharCode").textContent = char.code;
+      document.getElementById("sheetCharTitle").textContent = char.name;
+
+      const thumb = document.getElementById("sheetCharThumb");
+      thumb.src = SITE_DATA.imageFolder + char.image;
+      thumb.onerror = () => {
+        thumb.src = `https://placehold.co/120x120/DFD8C8/222222?text=${encodeURIComponent(char.code)}`;
+      };
+
+      document.getElementById("sheetAppearanceBox").textContent = char.appearance;
+      document.getElementById("sheetOutfitBox").textContent = char.outfit;
+      document.getElementById("charSheetModal").classList.remove("hidden");
+    }
+
+    function closeCharSheet() {
+      document.getElementById("charSheetModal").classList.add("hidden");
+    }
+
+    function renderPairView() {
+      const total = SITE_DATA.pairs.length;
+      const pair = SITE_DATA.pairs[activePairIdx];
+
+      document.getElementById("pairIndexPill").textContent = `${activePairIdx + 1} / ${total}`;
+      document.getElementById("pairCodeTag").textContent = pair.code;
+      document.getElementById("pairNamesLabel").textContent = pair.couple;
+      document.getElementById("pairNarrativeBox").textContent = pair.narrative;
+
+      // Dots
+      const dotsWrap = document.getElementById("pairDotsWrap");
+      dotsWrap.innerHTML = "";
+      SITE_DATA.pairs.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = i === activePairIdx
+          ? "w-3.5 h-1.5 rounded-full bg-[#C83E3B] transition-all"
+          : "w-1.5 h-1.5 rounded-full bg-[#E87A90]/40 transition-all";
+        dotsWrap.appendChild(dot);
+      });
+
+      // Image
+      const imgEl = document.getElementById("pairImageEl");
+      const fbEl = document.getElementById("pairImageFallback");
+      const path = SITE_DATA.imageFolder + pair.image;
+      document.getElementById("pairFallbackPath").textContent = path;
+
+      imgEl.style.display = "block";
+      fbEl.classList.add("hidden");
+      imgEl.src = path;
+      imgEl.onerror = () => {
+        imgEl.style.display = "none";
+        fbEl.classList.remove("hidden");
+      };
+    }
+
+    function switchPair(step) {
+      const len = SITE_DATA.pairs.length;
+      activePairIdx = (activePairIdx + step + len) % len;
+      renderPairView();
+    }
+
+    function openPairModal() {
+      const pair = SITE_DATA.pairs[activePairIdx];
+      document.getElementById("sheetPairHeading").textContent = `${pair.code} · ${pair.couple}`;
+      document.getElementById("sheetPairPromptBox").textContent = pair.prompt;
+      document.getElementById("pairSheetModal").classList.remove("hidden");
+    }
+
+    function closePairModal() {
+      document.getElementById("pairSheetModal").classList.add("hidden");
+    }
+
+    function renderTreasure() {
+      const container = document.getElementById("treasureGridContainer");
+      container.innerHTML = "";
+      const base = SITE_DATA.imageFolder;
+
+      SITE_DATA.treasures.forEach((friend) => {
+        const card = document.createElement("a");
+        card.href = friend.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.className =
+          "group relative aspect-square rounded-[24px] bg-[#DFD8C8] overflow-hidden shadow-[0_6px_18px_rgba(34,34,34,0.06)] block active:scale-[0.97] transition";
+
+        card.innerHTML = `
+          <img
+            src="${base + friend.image}"
+            alt="${friend.name}"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 text-center">
+            <span class="font-mono-ui text-[9px] text-[#5C5954]">${friend.image}</span>
+          </div>
+          <!-- Frosted Glass Bottom Blur Area for Name -->
+          <div class="treasure-frosted-footer absolute inset-x-0 bottom-0 pt-6 pb-3 px-3.5 flex items-end justify-between">
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-white leading-tight truncate">${friend.name}</p>
+              <p class="font-mono-ui text-[9.5px] text-white/75 truncate mt-0.5">${friend.handle || ""}</p>
+            </div>
+            <span class="text-xs text-[#45B874] font-bold ml-1.5 shrink-0">↗</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncClocks();
+      setInterval(syncClocks, 15000);
+      setupWallpapersAndProfile();
+      renderCharacters();
+      renderPairView();
+      renderTreasure();
+    });
+  </script>
+</body>
+</html>

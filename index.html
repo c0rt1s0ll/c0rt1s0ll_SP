@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#EAE4D7" />
+  <meta name="theme-color" content="#0E0E10" />
   <title>PROJECT: HORMAO</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-beige: #EAE4D7;
-      --surface-glass: rgba(255, 253, 249, 0.72);
-      --surface-solid: #F7F4ED;
-      --charcoal: #222222;
-      --charcoal-muted: #5C5954;
+      --bg-dark: #0E0E10;
+      --surface-dark: #17171B;
+      --charcoal: #222226;
+      --beige: #EAE4D7;
+      --beige-muted: #9E998E;
       --crimson: #C83E3B;
       --emerald: #45B874;
-      --hairline: rgba(34, 34, 34, 0.08);
-      --pink-bg: #F5E6E8;
-      --pink-accent: #E87A90;
+      --pink-dark-bg: #181114;
+      --pink-accent: #F4A6B8;
     }
 
     * {
@@ -32,8 +31,8 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #DDD6C7;
-      color: var(--charcoal);
+      background-color: #070708;
+      color: var(--beige);
       min-height: 100dvh;
       display: flex;
       align-items: center;
@@ -46,12 +45,12 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Authentic Minimalist Smartphone Viewport */
+    /* Minimalist Dark Mode Smartphone Viewport */
     .device-shell {
       position: relative;
       width: 100vw;
       height: 100dvh;
-      background-color: var(--bg-beige);
+      background-color: var(--bg-dark);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -67,12 +66,32 @@
         max-height: 94dvh;
         border-radius: 42px;
         box-shadow:
-          0 30px 70px -15px rgba(34, 34, 34, 0.25),
-          0 0 0 1px rgba(34, 34, 34, 0.12);
+          0 32px 80px -15px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(234, 228, 215, 0.12);
       }
     }
 
-    /* Subtle Wallpaper Layers */
+    /* Uniform Charcoal App Icon Tile with Centered Line-Art Icon */
+    .charcoal-app-tile {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background-color: #222226;
+      border: 1px solid rgba(234, 228, 215, 0.14);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #EAE4D7;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .group:hover .charcoal-app-tile {
+      border-color: rgba(234, 228, 215, 0.32);
+      background-color: #28282D;
+    }
+
+    /* Fullscreen Wallpaper Layers */
     .wallpaper-layer {
       position: absolute;
       inset: 0;
@@ -83,24 +102,24 @@
       z-index: 0;
     }
 
-    /* Glassmorphic Widget Surface (OneUI / iOS Minimalist) */
-    .widget-glass {
-      background: rgba(252, 250, 245, 0.68);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 4px 20px rgba(34, 34, 34, 0.04);
+    /* Dark Glassmorphic OneUI Widget Surfaces */
+    .widget-dark {
+      background: rgba(23, 23, 27, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(234, 228, 215, 0.09);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
-    .widget-pink-glass {
-      background: rgba(255, 247, 249, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(232, 122, 144, 0.28);
-      box-shadow: 0 6px 24px rgba(200, 62, 59, 0.05);
+    .widget-pink-dark {
+      background: rgba(33, 21, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(244, 166, 184, 0.24);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
-    /* Custom Scrollbar */
+    /* Custom Thin Scrollbar */
     .clean-scroll::-webkit-scrollbar {
       width: 3px;
     }
@@ -108,7 +127,7 @@
       background: transparent;
     }
     .clean-scroll::-webkit-scrollbar-thumb {
-      background: rgba(34, 34, 34, 0.16);
+      background: rgba(234, 228, 215, 0.16);
       border-radius: 999px;
     }
 
@@ -121,7 +140,7 @@
       opacity: 0;
       pointer-events: none;
       transform: scale(0.985);
-      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .os-screen.active {
@@ -130,7 +149,7 @@
       transform: scale(1);
     }
 
-    /* Delicate Star & Heart Burst Particles */
+    /* Tap Burst Particles (Stars & Hearts) */
     @keyframes particleDrift {
       0% {
         opacity: 0.95;
@@ -154,9 +173,9 @@
     .treasure-frosted-footer {
       background: linear-gradient(
         to top,
-        rgba(24, 23, 22, 0.86) 0%,
-        rgba(24, 23, 22, 0.52) 65%,
-        rgba(24, 23, 22, 0) 100%
+        rgba(10, 10, 12, 0.92) 0%,
+        rgba(10, 10, 12, 0.58) 65%,
+        rgba(10, 10, 12, 0) 100%
       );
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -173,24 +192,22 @@
 
   <div class="device-shell" id="deviceShell">
 
-    <!-- Android / OneUI Top Status Bar -->
-    <header class="relative z-40 flex items-center justify-between px-6 pt-3.5 pb-1.5 text-[11px] font-medium text-[#222222] shrink-0">
+    <!-- Dark Mode Android Top Status Bar -->
+    <header class="relative z-40 flex items-center justify-between px-6 pt-3.5 pb-1.5 text-[11px] font-medium text-[#EAE4D7] shrink-0">
       <div class="flex items-center gap-1.5">
-        <span id="topClock" class="font-semibold tracking-tight">1:04</span>
+        <span id="topClock" class="font-semibold tracking-tight">1:43</span>
         <span class="w-1.5 h-1.5 rounded-full bg-[#45B874]"></span>
       </div>
-      <div class="flex items-center gap-2 text-[#222222]/80">
+      <div class="flex items-center gap-2 text-[#EAE4D7]/80">
         <span class="font-mono-ui text-[9px] tracking-wider uppercase">5G</span>
-        <!-- Signal Bars -->
         <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor">
           <rect x="1" y="10" width="2.2" height="5" rx="0.6"/>
           <rect x="4.8" y="7.5" width="2.2" height="7.5" rx="0.6"/>
           <rect x="8.6" y="4.5" width="2.2" height="10.5" rx="0.6"/>
           <rect x="12.4" y="1.5" width="2.2" height="13.5" rx="0.6"/>
         </svg>
-        <!-- Minimal Battery Pill -->
-        <div class="w-5 h-2.5 rounded-[3px] border border-[#222222]/60 p-[1.5px] flex items-center">
-          <div class="w-4/5 h-full bg-[#222222] rounded-[1px]"></div>
+        <div class="w-5 h-2.5 rounded-[3px] border border-[#EAE4D7]/55 p-[1.5px] flex items-center">
+          <div class="w-4/5 h-full bg-[#EAE4D7] rounded-[1px]"></div>
         </div>
       </div>
     </header>
@@ -199,246 +216,168 @@
     <main class="relative flex-1 w-full overflow-hidden">
 
       <!-- ===============================================================
-           1. LOCK SCREEN
+           1. LOCK SCREEN (Wallpaper Slot + Digital Clock & Date + Tap Anywhere)
       =============================================================== -->
-      <section id="view-lock" class="os-screen active z-30">
-        <img id="lockBgImg" src="" alt="" class="wallpaper-layer opacity-40 transition-opacity duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#EAE4D7]/80 via-[#EAE4D7]/55 to-[#EAE4D7]/90 pointer-events-none"></div>
+      <section
+        id="view-lock"
+        onclick="unlockDevice()"
+        class="os-screen active z-30 cursor-pointer bg-gradient-to-b from-[#151519] via-[#0E0E10] to-[#09090B]"
+        title="Tap anywhere to unlock"
+      >
+        <!-- Empty Wallpaper Slot connected to images/lock-bg.jpg -->
+        <img id="lockBgImg" src="" alt="" class="wallpaper-layer transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45 pointer-events-none"></div>
 
-        <div class="relative z-10 flex flex-col justify-between h-full px-7 pt-10 pb-12 text-center">
-          <!-- Minimal Lock Clock & Date -->
-          <div class="flex flex-col items-center">
-            <svg class="w-4 h-4 text-[#222222]/70 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="11" width="14" height="10" rx="2.5"/>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-            </svg>
-            <div id="lockBigTime" class="text-[54px] font-light tracking-tight text-[#222222] leading-none">
-              01:04
-            </div>
-            <p id="lockDateStr" class="mt-2 text-xs font-medium tracking-wide text-[#5C5954]">
-              Tue, Dec 15 · ARCHIVE OS
-            </p>
+        <!-- Top-Center Sleek Android OneUI Digital Clock & Date -->
+        <div class="relative z-10 flex flex-col items-center pt-14 px-6 text-center pointer-events-none">
+          <div
+            id="lockClock"
+            class="text-[68px] font-extralight tracking-[-0.03em] leading-none text-[#EAE4D7] drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]"
+          >
+            01:43
           </div>
-
-          <!-- Center Title: PROJECT: (Charcoal) + HORMAO (#45B874) -->
-          <div class="my-auto">
-            <p class="font-mono-ui text-[10px] tracking-[0.22em] text-[#5C5954] uppercase mb-2">
-              PERSONAL DIRECTORY
-            </p>
-            <h1 class="text-[42px] font-extrabold tracking-tight leading-[1.02]">
-              <span class="block text-[#222222]">PROJECT:</span>
-              <span class="block text-[#45B874]">HORMAO</span>
-            </h1>
-          </div>
-
-          <!-- Bottom Glassmorphic Unlock Pill: PRESS (Charcoal) + to OPEN (#C83E3B) -->
-          <div class="flex flex-col items-center">
-            <button
-              type="button"
-              onclick="unlockDevice()"
-              class="widget-glass px-8 py-4 rounded-full active:scale-[0.97] transition-all cursor-pointer flex items-center justify-center gap-2 text-sm font-bold tracking-[0.14em]"
-            >
-              <span class="text-[#222222]">PRESS</span>
-              <span class="text-[#C83E3B]">to OPEN</span>
-            </button>
-            <span class="mt-3 text-[10px] text-[#5C5954]/80 tracking-wider">
-              Tap to unlock
-            </span>
+          <div
+            id="lockDate"
+            class="mt-2.5 text-[14px] font-medium tracking-wide text-[#EAE4D7]/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+          >
+            Tue, Dec 15
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           2. HOME SCREEN (OneUI / Android Minimalist Widget Setup)
+           2. HOME SCREEN (Separate Wallpaper + Horizontal Photo + 5 Charcoal Line-Art Apps)
       =============================================================== -->
-      <section id="view-home" class="os-screen z-20">
-        <img id="homeBgImg" src="" alt="" class="wallpaper-layer opacity-25 transition-opacity duration-500" />
+      <section id="view-home" class="os-screen z-20 bg-[#0E0E10]">
+        <!-- Separate Home Wallpaper Slot connected to images/home-bg.jpg -->
+        <img id="homeBgImg" src="" alt="" class="wallpaper-layer transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/65 pointer-events-none"></div>
 
-        <div class="relative z-10 flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 flex flex-col justify-between gap-4">
+        <div class="relative z-10 flex-1 clean-scroll overflow-y-auto px-5 pt-4 pb-6 flex flex-col justify-between gap-6">
 
-          <!-- Top Widget Cluster (Inspired by Reference Screenshot) -->
-          <div class="grid grid-cols-12 gap-3.5 items-stretch">
-            <!-- Left: Large Rounded-Square Gallery Photo Widget -->
+          <!-- Top: Non-clickable Horizontal Landscape Rectangular Photo Frame (images/home-widget.jpg) -->
+          <div class="pt-1 pointer-events-none select-none cursor-default">
             <div
-              onclick="navigateTo('cortisol')"
-              class="col-span-7 aspect-square rounded-[28px] overflow-hidden relative bg-[#DFD8C8] shadow-[0_8px_24px_rgba(34,34,34,0.07)] cursor-pointer active:scale-[0.98] transition"
+              class="w-full aspect-[16/10] rounded-[26px] overflow-hidden relative bg-[#17171B] border border-[#EAE4D7]/14 shadow-[0_14px_34px_rgba(0,0,0,0.45)] pointer-events-none cursor-default"
             >
               <img
                 id="homeGalleryWidgetImg"
                 src=""
-                alt="Home Photo Widget"
-                class="w-full h-full object-cover"
+                alt="Home Photo Frame"
+                class="w-full h-full object-cover pointer-events-none"
               />
-              <div id="homeGalleryFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                <span class="font-mono-ui text-[10px] text-[#5C5954]">images/home-widget.jpg</span>
-              </div>
-              <div class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-full bg-[#222222]/55 backdrop-blur-md text-[10px] font-medium text-white">
-                010 · Cortisol
-              </div>
-            </div>
-
-            <!-- Right: Mini 3x3 App Folder Grids + Minimal Status Widget -->
-            <div class="col-span-5 flex flex-col justify-between gap-3">
-              <!-- Top Mini Folder Widget with Crimson Badge '010' -->
-              <div class="relative widget-glass rounded-[22px] p-2.5">
-                <span class="absolute -top-1.5 -right-1 px-1.5 py-0.5 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[9px] font-bold shadow-xs">
-                  010
-                </span>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <span class="aspect-square rounded-[5px] bg-[#45B874]/80"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#222222]/75"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#C83E3B]/80"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#222222]/25"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#45B874]/45"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#222222]/50"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#C83E3B]/45"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#222222]/20"></span>
-                  <span class="aspect-square rounded-[5px] bg-[#45B874]/90"></span>
-                </div>
-              </div>
-
-              <!-- Minimal Weather / Status Widget -->
-              <div class="widget-glass rounded-[22px] p-3 flex flex-col justify-between flex-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-lg font-semibold text-[#222222] leading-none">21°</span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#45B874]"></span>
-                </div>
-                <div class="mt-2">
-                  <p class="font-mono-ui text-[9.5px] font-semibold text-[#222222] tracking-tight">HORMAO · ONLINE</p>
-                  <p class="text-[9.5px] text-[#5C5954] truncate mt-0.5">Seoul · Archive</p>
-                </div>
+              <div id="homeGalleryFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+                <span class="font-mono-ui text-[10px] text-[#9E998E]">images/home-widget.jpg</span>
               </div>
             </div>
           </div>
 
-          <!-- Middle: Glassmorphic Google-Style Search Bar Pill -->
-          <div class="widget-glass rounded-full px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="font-extrabold text-sm text-[#45B874]">G</span>
-              <span class="text-xs text-[#5C5954] truncate">Search PROJECT: HORMAO...</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-[#5C5954] shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7"/>
-                <path d="M20 20l-3.5-3.5"/>
-              </svg>
-            </div>
-          </div>
+          <!-- Lower: 5 Uniform Charcoal App Icons with Clean Minimal Line-Art Icons -->
+          <div class="mt-auto pb-2">
+            <div class="grid grid-cols-4 gap-y-5 gap-x-2.5">
 
-          <!-- Lower Section: 4 Core App Icons (Minimal OneUI Style) -->
-          <div class="pt-1">
-            <div class="flex items-center justify-between px-1 mb-2.5">
-              <span class="font-mono-ui text-[10px] font-medium tracking-wider text-[#5C5954] uppercase">APPLICATIONS</span>
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#222222]"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#222222]/25"></span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2.5">
-              <!-- APP 1: Cortisol (Rounded square with subtle light-emerald star) -->
+              <!-- APP 1: Cortisol (4-Point Star Line-Art inside Charcoal Tile) -->
               <button
                 type="button"
                 onclick="navigateTo('cortisol')"
                 class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
               >
-                <div class="w-[62px] h-[62px] rounded-[20px] bg-[#E5F3EB] border border-[#45B874]/30 shadow-xs flex items-center justify-center group-hover:bg-[#DCF0E4] transition">
-                  <svg class="w-7 h-7 text-[#45B874]" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                <div class="charcoal-app-tile">
+                  <svg class="w-7 h-7 text-[#45B874]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.8L14.5 9.5L21.2 12L14.5 14.5L12 21.2L9.5 14.5L2.8 12L9.5 9.5L12 2.8Z"/>
                   </svg>
                 </div>
-                <span class="text-[11px] font-medium text-[#222222] tracking-tight">Cortisol</span>
+                <span class="text-[11px] font-medium text-[#EAE4D7] tracking-tight drop-shadow-xs">Cortisol</span>
               </button>
 
-              <!-- APP 2: CHARACTERS (Minimal Memo / Notes App Icon) -->
+              <!-- APP 2: CHARACTERS (Notepad / Document Line-Art inside Charcoal Tile) -->
               <button
                 type="button"
                 onclick="navigateTo('characters')"
                 class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
               >
-                <div class="w-[62px] h-[62px] rounded-[20px] widget-glass flex items-center justify-center group-hover:bg-white/90 transition">
-                  <svg class="w-6 h-6 text-[#222222]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="5" y="3" width="14" height="18" rx="3"/>
-                    <line x1="9" y1="8" x2="15" y2="8"/>
-                    <line x1="9" y1="12" x2="15" y2="12"/>
-                    <line x1="9" y1="16" x2="12.5" y2="16" stroke="#45B874"/>
+                <div class="charcoal-app-tile">
+                  <svg class="w-7 h-7 text-[#EAE4D7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 3 14 8 19 8"/>
+                    <line x1="9" y1="13" x2="15" y2="13"/>
+                    <line x1="9" y1="17" x2="13" y2="17"/>
                   </svg>
                 </div>
-                <span class="text-[11px] font-medium text-[#222222] tracking-tight">CHARACTERS</span>
+                <span class="text-[11px] font-medium text-[#EAE4D7] tracking-tight drop-shadow-xs">CHARACTERS</span>
               </button>
 
-              <!-- APP 3: PAIR (Clean Minimal Heart Icon) -->
+              <!-- APP 3: PAIR (Heart Line-Art inside Charcoal Tile) -->
               <button
                 type="button"
                 onclick="navigateTo('pair')"
                 class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
               >
-                <div class="w-[62px] h-[62px] rounded-[20px] bg-[#F8E7EA] border border-[#E87A90]/30 shadow-xs flex items-center justify-center group-hover:bg-[#F5DCE1] transition">
-                  <svg class="w-6 h-6 text-[#C83E3B]" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 20.25s-7-4.45-8.8-8.7C1.9 8.4 4.1 5.25 7.3 5.25c1.9 0 3.55.95 4.7 2.45 1.15-1.5 2.8-2.45 4.7-2.45 3.2 0 5.4 3.15 4.1 6.3-1.8 4.25-8.8 8.7-8.8 8.7z"/>
+                <div class="charcoal-app-tile">
+                  <svg class="w-7 h-7 text-[#F4A6B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                   </svg>
                 </div>
-                <span class="text-[11px] font-medium text-[#222222] tracking-tight">PAIR</span>
+                <span class="text-[11px] font-medium text-[#EAE4D7] tracking-tight drop-shadow-xs">PAIR</span>
               </button>
 
-              <!-- APP 4: TREASURE (Minimal Pirate Compass / Chest Icon) -->
+              <!-- APP 4: TREASURE (Treasure Chest Line-Art inside Charcoal Tile) -->
               <button
                 type="button"
                 onclick="navigateTo('treasure')"
                 class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
               >
-                <div class="w-[62px] h-[62px] rounded-[20px] widget-glass flex items-center justify-center group-hover:bg-white/90 transition">
-                  <svg class="w-6 h-6 text-[#222222]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"/>
-                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="#C83E3B" stroke="#C83E3B" stroke-width="1.2"/>
+                <div class="charcoal-app-tile">
+                  <svg class="w-7 h-7 text-[#C83E3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9z"/>
+                    <line x1="4" y1="11.5" x2="20" y2="11.5"/>
+                    <rect x="10.2" y="9.8" width="3.6" height="3.6" rx="0.8"/>
                   </svg>
                 </div>
-                <span class="text-[11px] font-medium text-[#222222] tracking-tight">TREASURE</span>
+                <span class="text-[11px] font-medium text-[#EAE4D7] tracking-tight drop-shadow-xs">TREASURE</span>
               </button>
+
+              <!-- APP 5: MUSIC (Eighth-Note Line-Art inside Charcoal Tile) -->
+              <button
+                type="button"
+                onclick="navigateTo('music')"
+                class="group flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              >
+                <div class="charcoal-app-tile">
+                  <svg class="w-7 h-7 text-[#45B874]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l10-2v13"/>
+                    <circle cx="6.5" cy="18" r="2.5"/>
+                    <circle cx="16.5" cy="16" r="2.5"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-medium text-[#EAE4D7] tracking-tight drop-shadow-xs">MUSIC</span>
+              </button>
+
             </div>
           </div>
 
-          <!-- Bottom Dock Pill -->
-          <div class="widget-glass rounded-[24px] px-5 py-2.5 flex items-center justify-between">
-            <button type="button" onclick="navigateTo('cortisol')" class="text-xs font-semibold text-[#45B874] cursor-pointer">● 010</button>
-            <button type="button" onclick="navigateTo('characters')" class="text-xs font-medium text-[#222222]/80 cursor-pointer">15 CHARS</button>
-            <button type="button" onclick="navigateTo('pair')" class="text-xs font-medium text-[#C83E3B] cursor-pointer">♥ PAIRS</button>
-            <button type="button" onclick="lockDevice()" class="font-mono-ui text-[10px] text-[#5C5954] cursor-pointer">LOCK</button>
-          </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           3. CORTISOL APP (WHO is Cortisol + Star Burst on Tap)
+           3. CORTISOL APP (Clean Profile + 4 Blank Sections + Star Particles)
       =============================================================== -->
-      <section id="view-cortisol" class="os-screen z-20" onclick="burstStars(event)">
-        <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 space-y-3.5">
-          <!-- Minimal App Header -->
-          <div class="flex items-center justify-between px-1">
-            <div>
-              <p class="font-mono-ui text-[10px] tracking-widest text-[#45B874] uppercase">PROFILE // 010</p>
-              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">
-                WHO is <span class="text-[#45B874]">Cortisol</span>
-              </h2>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-[#C83E3B] text-white text-[11px] font-bold tracking-tight">
-              ! 미성년자 !
-            </span>
-          </div>
+      <section id="view-cortisol" class="os-screen z-20 bg-[#0E0E10]" onclick="burstStars(event)">
+        <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-4 pb-6 space-y-3.5">
 
-          <!-- Top Profile Widget Card -->
-          <div class="widget-glass rounded-[28px] p-4">
+          <!-- Top Profile Card (No 'WHO is Cortisol' or '! 미성년자 !') -->
+          <div class="widget-dark rounded-[28px] p-4">
             <div class="grid grid-cols-12 gap-3.5 items-stretch">
               <!-- Square Rounded Profile Photo -->
               <div class="col-span-5">
-                <div class="relative w-full aspect-square rounded-[20px] bg-[#DFD8C8] overflow-hidden flex items-center justify-center">
+                <div class="relative w-full aspect-square rounded-[20px] bg-[#222226] overflow-hidden flex items-center justify-center">
                   <img
                     id="cortisolAvatarImg"
                     src=""
                     alt="Cortisol"
                     class="w-full h-full object-cover"
                   />
-                  <span id="cortisolAvatarFallback" class="hidden font-mono-ui text-[9px] text-[#5C5954] text-center px-2">
+                  <span id="cortisolAvatarFallback" class="hidden font-mono-ui text-[9px] text-[#9E998E] text-center px-2">
                     images/profile.jpg
                   </span>
                 </div>
@@ -447,9 +386,8 @@
               <!-- Right Side: Name & Social Link Pills -->
               <div class="col-span-7 flex flex-col justify-between gap-2">
                 <div>
-                  <span class="font-mono-ui text-[9.5px] text-[#5C5954] uppercase">SUBJECT</span>
-                  <div class="text-base font-bold text-[#222222] leading-tight">
-                    코르티솔 <span class="text-xs font-normal text-[#5C5954]">Cortisol</span>
+                  <div class="text-base font-bold text-[#EAE4D7] leading-tight">
+                    코르티솔 <span class="text-xs font-normal text-[#9E998E]">Cortisol</span>
                   </div>
                 </div>
 
@@ -460,10 +398,10 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   onclick="event.stopPropagation()"
-                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#222222] text-[#F7F4ED] text-xs font-medium active:scale-[0.98] transition"
+                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#222226] border border-[#EAE4D7]/10 text-[#EAE4D7] text-xs font-medium active:scale-[0.98] transition"
                 >
                   <span class="truncate"><span class="text-[#45B874] font-bold mr-1">@</span><span id="cortisolXHandle">c0rt1s0ll</span></span>
-                  <span class="font-mono-ui text-[10px] opacity-70">X ↗</span>
+                  <span class="font-mono-ui text-[10px] text-[#9E998E]">X ↗</span>
                 </a>
 
                 <!-- Discord Link Pill -->
@@ -473,42 +411,77 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   onclick="event.stopPropagation()"
-                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#45B874]/18 text-[#222222] text-xs font-semibold active:scale-[0.98] transition"
+                  class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#45B874]/15 border border-[#45B874]/30 text-[#EAE4D7] text-xs font-semibold active:scale-[0.98] transition"
                 >
-                  <span class="truncate text-[#222222]"><span class="text-[#45B874] font-bold mr-1">●</span><span id="cortisolDcHandle">c0rt1s0ll</span></span>
+                  <span class="truncate"><span class="text-[#45B874] font-bold mr-1">●</span><span id="cortisolDcHandle">c0rt1s0ll</span></span>
                   <span class="font-mono-ui text-[10px] text-[#45B874] font-bold">DISCORD ↗</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Blank Memo Widget Card (Left clean for user's bio) -->
-          <div class="widget-glass rounded-[28px] p-4 flex-1 flex flex-col">
-            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#222222]/8">
-              <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#5C5954]">ABOUT ME // NOTES</span>
-              <span class="font-mono-ui text-[9.5px] text-[#45B874]">✦ Tap anywhere</span>
+          <!-- 4 Divided Blank Boxes: ABOUT ME, CONNECTION, PERSONALITY, LOVES -->
+          <div class="grid grid-cols-1 gap-3">
+            <!-- 1. ABOUT ME -->
+            <div class="widget-dark rounded-[24px] p-4">
+              <div class="font-mono-ui text-[11px] font-bold tracking-wider text-[#45B874] mb-2">
+                ABOUT ME
+              </div>
+              <div
+                id="cortisolAboutMe"
+                class="min-h-[64px] rounded-xl bg-[#0E0E10]/65 p-3 text-[13px] leading-relaxed text-[#EAE4D7] whitespace-pre-wrap"
+              ></div>
             </div>
-            <div
-              id="cortisolBioContent"
-              class="w-full min-h-[200px] rounded-2xl bg-white/45 p-3.5 text-[13px] leading-relaxed text-[#222222] whitespace-pre-wrap"
-            ></div>
+
+            <!-- 2. CONNECTION -->
+            <div class="widget-dark rounded-[24px] p-4">
+              <div class="font-mono-ui text-[11px] font-bold tracking-wider text-[#C83E3B] mb-2">
+                CONNECTION
+              </div>
+              <div
+                id="cortisolConnection"
+                class="min-h-[64px] rounded-xl bg-[#0E0E10]/65 p-3 text-[13px] leading-relaxed text-[#EAE4D7] whitespace-pre-wrap"
+              ></div>
+            </div>
+
+            <!-- 3. PERSONALITY -->
+            <div class="widget-dark rounded-[24px] p-4">
+              <div class="font-mono-ui text-[11px] font-bold tracking-wider text-[#45B874] mb-2">
+                PERSONALITY
+              </div>
+              <div
+                id="cortisolPersonality"
+                class="min-h-[64px] rounded-xl bg-[#0E0E10]/65 p-3 text-[13px] leading-relaxed text-[#EAE4D7] whitespace-pre-wrap"
+              ></div>
+            </div>
+
+            <!-- 4. LOVES -->
+            <div class="widget-dark rounded-[24px] p-4">
+              <div class="font-mono-ui text-[11px] font-bold tracking-wider text-[#C83E3B] mb-2">
+                LOVES
+              </div>
+              <div
+                id="cortisolLoves"
+                class="min-h-[64px] rounded-xl bg-[#0E0E10]/65 p-3 text-[13px] leading-relaxed text-[#EAE4D7] whitespace-pre-wrap"
+              ></div>
+            </div>
           </div>
+
         </div>
       </section>
 
       <!-- ===============================================================
-           4. CHARACTERS APP (3 cols x 5 rows = 15 Characters)
+           4. CHARACTERS APP (3 cols x 5 rows = 15 Characters, No CHAR Badges)
       =============================================================== -->
-      <section id="view-characters" class="os-screen z-20">
+      <section id="view-characters" class="os-screen z-20 bg-[#0E0E10]">
         <div class="flex-1 clean-scroll overflow-y-auto px-4 pt-3 pb-6">
-          <!-- Minimal Header -->
           <div class="flex items-end justify-between px-1 mb-3.5">
             <div>
               <p class="font-mono-ui text-[10px] tracking-widest text-[#45B874] uppercase">ARCHIVE // 15 UNITS</p>
-              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">CHARACTERS</h2>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#EAE4D7]">CHARACTERS</h2>
             </div>
-            <span class="font-mono-ui text-[10px] text-[#5C5954] px-2.5 py-1 rounded-full widget-glass">
-              Tap to copy prompt
+            <span class="font-mono-ui text-[10px] text-[#9E998E] px-2.5 py-1 rounded-full widget-dark">
+              Tap to copy
             </span>
           </div>
 
@@ -520,45 +493,44 @@
       </section>
 
       <!-- ===============================================================
-           5. PAIR APP (Soft Blush-Pink Theme + Heart Particles + Carousel)
+           5. PAIR APP (Dark Blush-Pink + Heart Particles + White Heart Titles)
       =============================================================== -->
-      <section id="view-pair" class="os-screen bg-[#F5E6E8] z-20" onclick="burstHearts(event)">
+      <section id="view-pair" class="os-screen bg-[#181114] z-20" onclick="burstHearts(event)">
         <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6 flex flex-col justify-between gap-3">
-          <!-- Header -->
-          <div class="flex items-center justify-between px-1">
-            <div>
-              <p class="font-mono-ui text-[10px] tracking-widest text-[#E87A90] uppercase">COUPLE ARCHIVE</p>
-              <h2 class="text-[22px] font-bold tracking-tight text-[#222222] flex items-center gap-1.5">
-                PAIR <span class="text-[#C83E3B] text-base">♥</span>
-              </h2>
+          <!-- Header (No 1/3 counter; Extended Dashed Divider Line) -->
+          <div class="px-1">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-mono-ui text-[10px] tracking-widest text-[#F4A6B8] uppercase">COUPLE ARCHIVE</p>
+                <h2 class="text-[22px] font-bold tracking-tight text-[#EAE4D7] flex items-center gap-1.5">
+                  PAIR <span class="text-[#C83E3B] text-base">♥</span>
+                </h2>
+              </div>
+              <!-- Extended Page Indicator Dots -->
+              <div id="pairDotsWrap" class="flex items-center gap-1.5"></div>
             </div>
-            <!-- Page Dots & Counter -->
-            <div class="flex items-center gap-2">
-              <div id="pairDotsWrap" class="flex items-center gap-1"></div>
-              <span id="pairIndexPill" class="font-mono-ui text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/80 text-[#C83E3B]">
-                1 / 3
-              </span>
-            </div>
+            <!-- Extended Full-Width Dashed Divider -->
+            <div class="w-full mt-2.5 border-b border-dashed border-[#F4A6B8]/45"></div>
           </div>
 
           <!-- Main Pair Widget Card -->
-          <div class="widget-pink-glass rounded-[30px] p-4 flex-1 flex flex-col justify-between gap-3.5">
+          <div class="widget-pink-dark rounded-[30px] p-4 flex-1 flex flex-col justify-between gap-3.5">
             <div>
-              <!-- Pair Code & Couple Names -->
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span id="pairCodeTag" class="px-3 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[11px] font-bold tracking-wide">
-                  INHEX
+              <!-- White Heart Pill & Couple Names -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-dashed border-[#F4A6B8]/35">
+                <span id="pairCodeTag" class="px-3 py-1 rounded-full bg-white/12 border border-white/15 text-white text-xs font-bold leading-none">
+                  🤍
                 </span>
-                <span id="pairNamesLabel" class="text-sm font-bold text-[#222222]">
+                <span id="pairNamesLabel" class="text-sm font-bold text-[#EAE4D7]">
                   나정욱 × 민하린
                 </span>
               </div>
 
-              <!-- Tappable Rounded-Square Couple Photo Widget -->
+              <!-- Tappable Couple Photo Widget -->
               <button
                 type="button"
                 onclick="event.stopPropagation(); openPairModal()"
-                class="group relative w-full aspect-[4/3] rounded-[22px] bg-[#EDD7DC] overflow-hidden block cursor-pointer focus:outline-none"
+                class="group relative w-full aspect-[4/3] rounded-[22px] bg-[#261A1F] overflow-hidden block cursor-pointer focus:outline-none"
               >
                 <img
                   id="pairImageEl"
@@ -567,23 +539,22 @@
                   class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <div id="pairImageFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                  <span class="text-[#E87A90] text-lg mb-1">♥</span>
-                  <span id="pairFallbackPath" class="font-mono-ui text-[10px] text-[#5C5954]">images/pair-01.jpg</span>
+                  <span class="text-[#F4A6B8] text-lg mb-1">🤍</span>
+                  <span id="pairFallbackPath" class="font-mono-ui text-[10px] text-[#9E998E]">images/pair-01.jpg</span>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-[#222222]/65 backdrop-blur-md text-white font-mono-ui text-[10px] font-medium">
-                  Tap photo for prompt
+                <span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[#EAE4D7] font-mono-ui text-[10px] font-medium border border-white/10">
+                  Tap for appearance prompts
                 </span>
               </button>
 
-              <!-- Narrative / Story Card Space -->
+              <!-- Narrative / Story Box -->
               <div class="mt-3.5">
                 <div class="flex items-center justify-between mb-1.5 px-0.5">
-                  <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#E87A90]">NARRATIVE // 서사</span>
-                  <span class="font-mono-ui text-[9px] text-[#5C5954]">♥ Tap screen</span>
+                  <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#F4A6B8]">NARRATIVE // 서사</span>
                 </div>
                 <div
                   id="pairNarrativeBox"
-                  class="w-full min-h-[92px] rounded-2xl bg-white/65 p-3 text-xs leading-relaxed text-[#222222] whitespace-pre-wrap"
+                  class="w-full min-h-[92px] rounded-2xl bg-black/35 border border-white/8 p-3 text-xs leading-relaxed text-[#EAE4D7] whitespace-pre-wrap"
                 ></div>
               </div>
             </div>
@@ -593,7 +564,7 @@
               <button
                 type="button"
                 onclick="event.stopPropagation(); switchPair(-1)"
-                class="py-2.5 px-4 rounded-2xl bg-white/80 hover:bg-white text-xs font-semibold text-[#222222] active:scale-[0.97] transition cursor-pointer flex items-center justify-center gap-1.5"
+                class="py-2.5 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-[#EAE4D7] active:scale-[0.97] transition cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <span>‹</span> PREV
               </button>
@@ -610,21 +581,43 @@
       </section>
 
       <!-- ===============================================================
-           6. TREASURE APP (2 cols x 3 rows Mutuals / Friends Gallery)
+           6. TREASURE APP (Friends Gallery, Frosted Name Overlay, No Subtitle)
       =============================================================== -->
-      <section id="view-treasure" class="os-screen z-20">
+      <section id="view-treasure" class="os-screen z-20 bg-[#0E0E10]">
         <div class="flex-1 clean-scroll overflow-y-auto px-4 pt-3 pb-6">
-          <!-- Minimal Header -->
           <div class="flex items-end justify-between px-1 mb-3.5">
             <div>
               <p class="font-mono-ui text-[10px] tracking-widest text-[#C83E3B] uppercase">TREASURE // CREW</p>
-              <h2 class="text-[22px] font-bold tracking-tight text-[#222222]">TREASURE</h2>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#EAE4D7]">TREASURE</h2>
             </div>
-            <span class="text-[11px] font-medium text-[#5C5954]">사진을 눌러 방문하기</span>
+            <span class="font-mono-ui text-[10px] text-[#45B874] px-2.5 py-1 rounded-full widget-dark">
+              ALLIED LINKS
+            </span>
           </div>
 
-          <!-- 2 Columns x 3 Rows Grid -->
+          <!-- 2 Columns Scrollable Grid -->
           <div id="treasureGridContainer" class="grid grid-cols-2 gap-3">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           7. MUSIC APP (Recommended Playlist -> Opens YouTube)
+      =============================================================== -->
+      <section id="view-music" class="os-screen z-20 bg-[#0E0E10]">
+        <div class="flex-1 clean-scroll overflow-y-auto px-5 pt-3 pb-6">
+          <div class="flex items-end justify-between px-1 mb-4">
+            <div>
+              <p class="font-mono-ui text-[10px] tracking-widest text-[#45B874] uppercase">PLAYLIST // YOUTUBE</p>
+              <h2 class="text-[22px] font-bold tracking-tight text-[#EAE4D7]">MUSIC</h2>
+            </div>
+            <span class="font-mono-ui text-[10px] text-[#9E998E] px-2.5 py-1 rounded-full widget-dark">
+              Tap to play ↗
+            </span>
+          </div>
+
+          <div id="musicListContainer" class="space-y-2.5">
             <!-- Injected via JS -->
           </div>
         </div>
@@ -637,14 +630,14 @@
     =============================================================== -->
     <nav
       id="androidNavBar"
-      class="hidden relative z-40 h-12 px-10 bg-[#EAE4D7]/85 backdrop-blur-md border-t border-[#222222]/8 items-center justify-between shrink-0"
+      class="hidden relative z-40 h-12 px-10 bg-[#0E0E10]/90 backdrop-blur-md border-t border-[#EAE4D7]/10 items-center justify-between shrink-0"
       aria-label="System Navigation"
     >
-      <!-- 1) Recent / Quick App Menu (≡) -->
+      <!-- 1) Quick App Menu (≡) -->
       <button
         type="button"
         onclick="toggleQuickMenu()"
-        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/75 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#EAE4D7]/75 hover:bg-white/10 active:scale-90 transition cursor-pointer"
         title="App Switcher"
         aria-label="Recent Apps"
       >
@@ -659,7 +652,7 @@
       <button
         type="button"
         onclick="goHome()"
-        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/85 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#EAE4D7]/90 hover:bg-white/10 active:scale-90 transition cursor-pointer"
         title="Home Screen"
         aria-label="Home"
       >
@@ -672,7 +665,7 @@
       <button
         type="button"
         onclick="goBack()"
-        class="w-11 h-10 rounded-full flex items-center justify-center text-[#222222]/75 hover:bg-[#222222]/8 active:scale-90 transition cursor-pointer"
+        class="w-11 h-10 rounded-full flex items-center justify-center text-[#EAE4D7]/75 hover:bg-white/10 active:scale-90 transition cursor-pointer"
         title="Back"
         aria-label="Back"
       >
@@ -687,26 +680,29 @@
     =============================================================== -->
     <div
       id="quickSwitcherSheet"
-      class="hidden absolute inset-0 z-50 bg-[#222222]/35 backdrop-blur-xs flex items-end justify-center p-3 pb-14"
+      class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end justify-center p-3 pb-14"
       onclick="if(event.target === this) closeQuickMenu()"
     >
-      <div class="w-full widget-glass rounded-[28px] p-4 shadow-xl">
+      <div class="w-full widget-dark rounded-[28px] p-4 shadow-2xl">
         <div class="flex items-center justify-between mb-3 px-1">
-          <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#5C5954]">QUICK SWITCH // TOC</span>
-          <button type="button" onclick="closeQuickMenu()" class="text-xs text-[#5C5954] px-2 py-0.5 cursor-pointer">✕</button>
+          <span class="font-mono-ui text-[10px] font-semibold tracking-wider text-[#9E998E]">APPS</span>
+          <button type="button" onclick="closeQuickMenu()" class="text-xs text-[#9E998E] px-2 py-0.5 cursor-pointer">✕</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="closeQuickMenu(); navigateTo('cortisol')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+          <button type="button" onclick="closeQuickMenu(); navigateTo('cortisol')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-left text-xs font-semibold text-[#EAE4D7] flex items-center justify-between cursor-pointer">
             <span>Cortisol</span><span class="text-[#45B874]">✦</span>
           </button>
-          <button type="button" onclick="closeQuickMenu(); navigateTo('characters')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
-            <span>CHARACTERS</span><span class="font-mono-ui text-[10px] text-[#5C5954]">15</span>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('characters')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-left text-xs font-semibold text-[#EAE4D7] flex items-center justify-between cursor-pointer">
+            <span>CHARACTERS</span><span class="font-mono-ui text-[10px] text-[#9E998E]">15</span>
           </button>
-          <button type="button" onclick="closeQuickMenu(); navigateTo('pair')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
+          <button type="button" onclick="closeQuickMenu(); navigateTo('pair')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-left text-xs font-semibold text-[#EAE4D7] flex items-center justify-between cursor-pointer">
             <span>PAIR</span><span class="text-[#C83E3B]">♥</span>
           </button>
-          <button type="button" onclick="closeQuickMenu(); navigateTo('treasure')" class="p-3 rounded-2xl bg-white/75 text-left text-xs font-semibold text-[#222222] flex items-center justify-between cursor-pointer">
-            <span>TREASURE</span><span class="font-mono-ui text-[10px] text-[#5C5954]">06</span>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('treasure')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-left text-xs font-semibold text-[#EAE4D7] flex items-center justify-between cursor-pointer">
+            <span>TREASURE</span><span class="font-mono-ui text-[10px] text-[#9E998E]">07</span>
+          </button>
+          <button type="button" onclick="closeQuickMenu(); navigateTo('music')" class="col-span-2 p-3 rounded-2xl bg-white/5 hover:bg-white/10 text-left text-xs font-semibold text-[#EAE4D7] flex items-center justify-between cursor-pointer">
+            <span>MUSIC</span><span class="text-[#45B874]">♪</span>
           </button>
         </div>
       </div>
@@ -717,66 +713,63 @@
     =============================================================== -->
     <div
       id="charSheetModal"
-      class="hidden absolute inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-end justify-center p-2.5"
+      class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end justify-center p-2.5"
       onclick="if(event.target === this) closeCharSheet()"
     >
-      <div class="w-full max-h-[82%] rounded-[30px] bg-[#F7F4ED] shadow-2xl flex flex-col overflow-hidden">
-        <!-- Sheet Handle & Header -->
-        <div class="pt-2.5 pb-3 px-5 border-b border-[#222222]/8 shrink-0">
-          <div class="w-9 h-1 rounded-full bg-[#222222]/15 mx-auto mb-3"></div>
+      <div class="w-full max-h-[82%] rounded-[30px] bg-[#17171B] border border-[#EAE4D7]/12 shadow-2xl flex flex-col overflow-hidden">
+        <div class="pt-2.5 pb-3 px-5 border-b border-[#EAE4D7]/10 shrink-0">
+          <div class="w-9 h-1 rounded-full bg-[#EAE4D7]/20 mx-auto mb-3"></div>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <img id="sheetCharThumb" src="" alt="" class="w-10 h-10 rounded-xl object-cover bg-[#DFD8C8]" />
+              <img id="sheetCharThumb" src="" alt="" class="w-10 h-10 rounded-xl object-cover bg-[#222226]" />
               <div>
-                <span id="sheetCharCode" class="font-mono-ui text-[10px] font-semibold text-[#45B874] block">CHAR 1</span>
-                <h3 id="sheetCharTitle" class="text-base font-bold text-[#222222] leading-tight">티솔</h3>
+                <h3 id="sheetCharTitle" class="text-base font-bold text-[#EAE4D7] leading-tight">티솔</h3>
               </div>
             </div>
             <button
               type="button"
               onclick="closeCharSheet()"
-              class="w-8 h-8 rounded-full bg-[#222222]/8 text-[#222222] text-xs font-bold flex items-center justify-center cursor-pointer"
+              class="w-8 h-8 rounded-full bg-white/10 text-[#EAE4D7] text-xs font-bold flex items-center justify-center cursor-pointer"
             >
               ✕
             </button>
           </div>
         </div>
 
-        <!-- Sheet Body -->
         <div class="p-4 overflow-y-auto clean-scroll space-y-3.5">
           <!-- APPEARANCE -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono-ui text-[11px] font-bold text-[#222222]">APPEARANCE</span>
+              <span class="font-mono-ui text-[11px] font-bold text-[#EAE4D7]">APPEARANCE</span>
               <button
                 type="button"
                 onclick="copyTextFromId('sheetAppearanceBox', this)"
-                class="px-3 py-1 rounded-full bg-[#45B874] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+                class="px-3 py-1 rounded-full bg-[#45B874] text-[#0E0E10] font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
               >
                 COPY
               </button>
             </div>
             <div
               id="sheetAppearanceBox"
-              class="prompt-selectable p-3 rounded-2xl bg-white/80 font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
+              class="prompt-selectable p-3 rounded-2xl bg-[#0E0E10] border border-[#EAE4D7]/8 font-mono-ui text-[11.5px] leading-relaxed text-[#EAE4D7] break-words"
             ></div>
           </div>
 
           <!-- OUTFIT -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono-ui text-[11px] font-bold text-[#222222]">OUTFIT</span>
+              <span class="font-mono-ui text-[11px] font-bold text-[#EAE4D7]">OUTFIT</span>
               <button
                 type="button"
                 onclick="copyTextFromId('sheetOutfitBox', this)"
-                class="px-3 py-1 rounded-full bg-[#45B874] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+                class="px-3 py-1 rounded-full bg-[#45B874] text-[#0E0E10] font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
               >
                 COPY
               </button>
             </div>
             <div
               id="sheetOutfitBox"
-              class="prompt-selectable p-3 rounded-2xl bg-white/80 font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
+              class="prompt-selectable p-3 rounded-2xl bg-[#0E0E10] border border-[#EAE4D7]/8 font-mono-ui text-[11.5px] leading-relaxed text-[#EAE4D7] break-words"
             ></div>
           </div>
         </div>
@@ -784,46 +777,71 @@
     </div>
 
     <!-- ===============================================================
-         BOTTOM SHEET MODAL: PAIR PROMPT COPY
+         BOTTOM SHEET MODAL: PAIR APPEARANCE PROMPTS (CHAR A & CHAR B)
     =============================================================== -->
     <div
       id="pairSheetModal"
-      class="hidden absolute inset-0 z-50 bg-[#222222]/45 backdrop-blur-xs flex items-end justify-center p-2.5"
+      class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-end justify-center p-2.5"
       onclick="if(event.target === this) closePairModal()"
     >
-      <div class="w-full max-h-[75%] rounded-[30px] bg-[#FFF7F9] shadow-2xl flex flex-col overflow-hidden">
-        <div class="pt-2.5 pb-3 px-5 border-b border-[#E87A90]/20 shrink-0">
-          <div class="w-9 h-1 rounded-full bg-[#E87A90]/30 mx-auto mb-3"></div>
+      <div class="w-full max-h-[82%] rounded-[30px] bg-[#1F1519] border border-[#F4A6B8]/25 shadow-2xl flex flex-col overflow-hidden">
+        <div class="pt-2.5 pb-3 px-5 border-b border-[#F4A6B8]/15 shrink-0">
+          <div class="w-9 h-1 rounded-full bg-[#F4A6B8]/30 mx-auto mb-3"></div>
           <div class="flex items-center justify-between">
             <div>
-              <span class="font-mono-ui text-[10px] font-semibold text-[#E87A90] block">COUPLE PROMPT</span>
-              <h3 id="sheetPairHeading" class="text-base font-bold text-[#222222]">INHEX · 나정욱 × 민하린</h3>
+              <span class="font-mono-ui text-[10px] font-semibold text-[#F4A6B8] block">APPEARANCE PROMPTS</span>
+              <h3 id="sheetPairHeading" class="text-base font-bold text-[#EAE4D7]">🤍 · 나정욱 × 민하린</h3>
             </div>
             <button
               type="button"
               onclick="closePairModal()"
-              class="w-8 h-8 rounded-full bg-[#E87A90]/15 text-[#222222] text-xs font-bold flex items-center justify-center cursor-pointer"
+              class="w-8 h-8 rounded-full bg-[#F4A6B8]/15 text-[#EAE4D7] text-xs font-bold flex items-center justify-center cursor-pointer"
             >
               ✕
             </button>
           </div>
         </div>
 
-        <div class="p-4 overflow-y-auto clean-scroll space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-ui text-[11px] font-bold text-[#222222]">PROMPT</span>
-            <button
-              type="button"
-              onclick="copyTextFromId('sheetPairPromptBox', this)"
-              class="px-3.5 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
-            >
-              COPY PROMPT
-            </button>
+        <div class="p-4 overflow-y-auto clean-scroll space-y-3.5">
+          <!-- Character A Appearance -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="sheetPairCharAName" class="font-mono-ui text-[11px] font-bold text-[#F4A6B8]">
+                CHARACTER A · APPEARANCE
+              </span>
+              <button
+                type="button"
+                onclick="copyTextFromId('sheetPairCharABox', this)"
+                class="px-3 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+              >
+                COPY
+              </button>
+            </div>
+            <div
+              id="sheetPairCharABox"
+              class="prompt-selectable p-3 rounded-2xl bg-[#120C0E] border border-[#F4A6B8]/15 font-mono-ui text-[11.5px] leading-relaxed text-[#EAE4D7] break-words"
+            ></div>
           </div>
-          <div
-            id="sheetPairPromptBox"
-            class="prompt-selectable p-3.5 rounded-2xl bg-white font-mono-ui text-[11.5px] leading-relaxed text-[#222222] break-words"
-          ></div>
+
+          <!-- Character B Appearance -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="sheetPairCharBName" class="font-mono-ui text-[11px] font-bold text-[#F4A6B8]">
+                CHARACTER B · APPEARANCE
+              </span>
+              <button
+                type="button"
+                onclick="copyTextFromId('sheetPairCharBBox', this)"
+                class="px-3 py-1 rounded-full bg-[#C83E3B] text-white font-mono-ui text-[10px] font-bold active:scale-95 transition cursor-pointer"
+              >
+                COPY
+              </button>
+            </div>
+            <div
+              id="sheetPairCharBBox"
+              class="prompt-selectable p-3 rounded-2xl bg-[#120C0E] border border-[#F4A6B8]/15 font-mono-ui text-[11.5px] leading-relaxed text-[#EAE4D7] break-words"
+            ></div>
+          </div>
         </div>
       </div>
     </div>
@@ -831,7 +849,7 @@
     <!-- Subtle Floating Toast Notification -->
     <div
       id="osToast"
-      class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-[#222222] text-[#F7F4ED] font-mono-ui text-[11px] font-medium shadow-lg"
+      class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-[#EAE4D7] text-[#0E0E10] font-mono-ui text-[11px] font-bold shadow-lg"
     >
       COPIED TO CLIPBOARD
     </div>
@@ -840,188 +858,230 @@
 
   <!-- ===============================================================
        USER CONFIGURATION & OS LOGIC
-       ★ 이곳의 SITE_DATA 객체만 수정하면 모든 사진, 링크, 프롬프트가 반영됩니다.
+       ★ 이곳의 SITE_DATA 객체만 수정하면 사진, 링크, 프롬프트, 추천곡이 모두 반영됩니다.
   =============================================================== -->
   <script>
     const SITE_DATA = {
-      // 로컬 이미지 폴더 경로 (GitHub 저장소의 images/ 폴더)
+      // GitHub 저장소의 이미지 폴더 경로
       imageFolder: "images/",
 
-      // 1. 잠금화면 & 홈 화면 위젯 배경/사진
+      // 1. 잠금화면 & 홈 화면 배경/위젯 사진 (잠금화면과 홈화면은 서로 다른 사진 연결)
       wallpapers: {
-        lockScreen: "lock-bg.jpg",       // images/lock-bg.jpg
-        homeScreen: "home-bg.jpg",       // images/home-bg.jpg (선택 사항)
-        homePhotoWidget: "home-widget.jpg" // images/home-widget.jpg (홈 화면 좌측 정사각형 위젯)
+        lockScreen: "lock-bg.jpg",         // images/lock-bg.jpg (잠금화면 배경)
+        homeScreen: "home-bg.jpg",         // images/home-bg.jpg (홈 화면 배경)
+        homePhotoWidget: "home-widget.jpg" // images/home-widget.jpg (홈 화면 가로 직사각형 사진 프레임)
       },
 
-      // 2. Cortisol 앱 (프로필 & SNS & 자기소개 빈칸)
+      // 2. Cortisol 앱 (프로필 사진 + SNS 링크 + 4칸 비워둔 자기소개 영역)
       cortisol: {
-        avatar: "profile.jpg",           // images/profile.jpg
+        avatar: "profile.jpg",             // images/profile.jpg
         twitterHandle: "c0rt1s0ll",
         twitterUrl: "https://x.com/c0rt1s0ll?s=11",
         discordHandle: "c0rt1s0ll",
         discordUrl: "https://www.discord.com/users/1572646077356576900",
-        // 자기소개 글 칸 (비워두었으니 나중에 원하는 내용을 적으세요)
-        bio: ""
+        // 아래 4칸은 비워두었으니 나중에 원하는 내용을 적으세요!
+        aboutMe: "",
+        connection: "",
+        personality: "",
+        loves: ""
       },
 
       // 3. CHARACTERS 앱 (15명: 3열 × 5행)
       characters: [
         {
-          code: "CHAR 1",
           name: "티솔",
-          image: "char-01.jpg",
+          image: "character-01.jpg",
           appearance: "1girl, solo, mature female, slender, (minimalist black '010' number tattoo inked on left shoulder:1.3), (exposed left shoulder:1.2), fair white skin, half-lidded deep green eyes, a tired expressionless face, (multicolored hair, two-tone hair:1.3), (black lob with a thick white streak in the center front bangs:1.5), (white money-piece highlights on center bangs:1.4), (half-up short black ponytail on the crown:1.3), spiky layered anime hair texture, masterpiece, high quality",
           outfit: "sleeveless light olive turtleneck crop top, brown jacket tied around waist, light browny olive shorts, adhesive bandage on left knee, white leg warmers, brown sneakers"
         },
         {
-          code: "CHAR 2",
           name: "리보니",
-          image: "char-02.jpg",
+          image: "character-02.jpg",
           appearance: "1girl, solo, mature female, pale skin, (soft white bob hair with messy front bangs:1.2), (bright light-blue eyes:1.2), (charming eye shape:1.2), (small 'X'-shaped black hairpins on the left side:1.3), (giant red ribbon tied behind the head:1.5), masterpiece, high quality",
           outfit: "a oversize white polo shirt with a dark navy-blue collar and shoulder stripes, navy-blue shorts, white heavy wood mid-calf socks, navy high-top"
         },
         {
-          code: "CHAR 3",
           name: "미나리",
-          image: "char-03.jpg",
+          image: "character-03.jpg",
           appearance: "1girl, solo, white hair, long hair, (white cat ears:1.5), (two pink ribbons on the head:1.3), half-lidded eyes, black eyes, (sharp cat eyes:1.3), expression of bewilderment, (white cat tail behind the body:1.3), masterpiece, high quality",
-          outfit: "black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white socks, black leather loafers"
+          outfit: "black oversized jacket, white collared dress shirt, black necktie, black shorts with suspenders and belt details, white shocks, black leather loafers"
         },
         {
-          code: "CHAR 4",
           name: "론",
-          image: "char-04.jpg",
-          appearance: "1boy, solo, mature male, (handsome pretty-boy:1.3), fair skin, (voluminous messy dark brown hair light brown bangs completely covering eyes:1.3), (eyes hidden behind bangs:1.3), (bloody red eyes:1.4), (wearing thin silver-rimmed rectangular glasses:1.5), (pair of small black demon horns on top of head:1.3), (a thin black demon tail:1.3), (white adhesive bandage on left cheek:1.2), two black hoop piercings on right earlobe, shy expression, masterpiece, high quality",
+          image: "character-04.jpg",
+          appearance: "1boy, solo, mature male, handsome pretty-boy demon, fair skin, wearing glasses, (voluminous messy dark brown hair light brown bangs completely covering eyes:1.3), (eyes hidden behind bangs:1.3), (bloody red eyes:1.4), (wearing glasses:1.5), (pair of small black demon horns on top of head: 1.3), (a thin black demon tail:1.3), (white adhesive bandage on left cheek: 1.2), two black hoop piercings on right earlobe, shy expression, masterpiece, high quality",
           outfit: "white collared dress shirt, black slacks, white socks, polished black dress shoes"
         },
         {
-          code: "CHAR 5",
           name: "로니",
-          image: "char-05.jpg",
+          image: "character-05.jpg",
           appearance: "1boy, solo, mature boy, handsome pretty-boy demon, fair skin with faint cheek blush, (voluminous medium-brown hair with face-framing side locks and parted bangs:1.3), (red flower crown with green leaves on head:1.3), (thin black demon tail with arrow tip:1.3), black cross dangling earring on right ear, (sly white eyes:1.3)",
           outfit: "fingerless black gloves, black-and-white raglan t-shirt layered over a crisp light grey collared dress shirt with collar peeking out, black ripped-knee jeans, white high-top sneakers"
         },
         {
-          code: "CHAR 6",
           name: "소나타",
-          image: "char-06.jpg",
+          image: "character-06.jpg",
           appearance: "1girl, solo, mature female, (handsome yet pretty female:1.3), (elf with long pointed ears:1.3), (messy layered wolf-cut medium-to-long hair with wispy flipped-out ends:1.4), (parted see-through bangs framing face:1.3), (bright light peach-orange hair:1.3), (sharp half-lidded eyes with muted dark red irises:1.3), (white adhesive bandage on right cheek:1.3), (long thin peach devil tail with heart-shaped tip:1.3), (cool and confident smirk:1.3), masterpiece, high quality",
           outfit: "white collared dress shirt, black necktie, fitted black vest, tailored black slacks, polished black dress shoes"
         },
         {
-          code: "CHAR 7",
           name: "네마짱",
-          image: "char-07.jpg",
+          image: "character-07.jpg",
           appearance: "1girl, solo, mature female, slender, (ghost girl, nekomata:1.3), floating pale-blue ghostly wisps and glowing spirit orbs around, fair white skin, sleepy half-lidded red eyes, (single tiny cute fang peeking from mouth:1.3), light lavender-white hair, (high messy bun:1.3), (long side bangs framing face:1.2), (soft white cat ears:1.4), (fluffy white cat tails behind shoulders:1.3), (no legs, translucent wispy ectoplasm ghost tail fading into mist:1.4), masterpiece, high quality",
           outfit: "(black off-shoulder mini dress with ruffled hem:1.3), (large white ruffled collar with white ribbon bow at neck:1.4), (heart-shaped chest cutout below collar:1.4), (black off-shoulder sleeves with wide white frilled cuffs:1.3), fluffy layered white tulle petticoat peeking out beneath hem, masterpiece, high quality"
         },
         {
-          code: "CHAR 8",
           name: "한",
-          image: "char-08.jpg",
+          image: "character-08.jpg",
           appearance: "[한 외형 프롬프트를 입력하세요]",
           outfit: "[한 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 9",
           name: "렌",
-          image: "char-09.jpg",
+          image: "character-09.jpg",
           appearance: "[렌 외형 프롬프트를 입력하세요]",
           outfit: "[렌 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 10",
           name: "나정욱",
-          image: "char-10.jpg",
+          image: "character-10.jpg",
           appearance: "[나정욱 외형 프롬프트를 입력하세요]",
           outfit: "[나정욱 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 11",
           name: "민하린",
-          image: "char-11.jpg",
+          image: "character-11.jpg",
           appearance: "[민하린 외형 프롬프트를 입력하세요]",
           outfit: "[민하린 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 12",
           name: "명지안",
-          image: "char-12.jpg",
+          image: "character-12.jpg",
           appearance: "[명지안 외형 프롬프트를 입력하세요]",
           outfit: "[명지안 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 13",
           name: "아숙",
-          image: "char-13.jpg",
+          image: "character-13.jpg",
           appearance: "[아숙 외형 프롬프트를 입력하세요]",
           outfit: "[아숙 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 14",
           name: "세카하리 코네코",
-          image: "char-14.jpg",
+          image: "character-14.jpg",
           appearance: "[세카하리 코네코 외형 프롬프트를 입력하세요]",
           outfit: "[세카하리 코네코 의상 프롬프트를 입력하세요]"
         },
         {
-          code: "CHAR 15",
           name: "핀",
-          image: "char-15.jpg",
+          image: "character-15.jpg",
           appearance: "[핀 외형 프롬프트를 입력하세요]",
           outfit: "[핀 의상 프롬프트를 입력하세요]"
         }
       ],
 
-      // 4. PAIR 앱 (3커플 가로 캐러셀 + 서사 + 프롬프트)
+      // 4. PAIR 앱 (전부 흰색 하트 🤍 + 각 캐릭터별 APPEARANCE 프롬프트 분리)
       pairs: [
         {
-          code: "INHEX",
+          code: "🤍",
           couple: "나정욱 × 민하린",
           image: "pair-01.jpg",
           narrative: "여기에 나정욱 × 민하린 페어의 짧은 서사를 작성하세요.",
-          prompt: "[INHEX — 나정욱 × 민하린 페어 프롬프트를 입력하세요]"
+          charAName: "나정욱",
+          charAAppearance: "[나정욱 APPEARANCE 프롬프트를 입력하세요]",
+          charBName: "민하린",
+          charBAppearance: "[민하린 APPEARANCE 프롬프트를 입력하세요]"
         },
         {
-          code: "깊고",
+          code: "🤍",
           couple: "한 × 렌",
           image: "pair-02.jpg",
           narrative: "여기에 한 × 렌 페어의 짧은 서사를 작성하세요.",
-          prompt: "[깊고 — 한 × 렌 페어 프롬프트를 입력하세요]"
+          charAName: "한",
+          charAAppearance: "[한 APPEARANCE 프롬프트를 입력하세요]",
+          charBName: "렌",
+          charBAppearance: "[렌 APPEARANCE 프롬프트를 입력하세요]"
         },
         {
-          code: "THE X 91HE",
+          code: "🤍",
           couple: "성하람 × 서연화",
           image: "pair-03.jpg",
           narrative: "여기에 성하람 × 서연화 페어의 짧은 서사를 작성하세요.",
-          prompt: "[THE X 91HE — 성하람 × 서연화 페어 프롬프트를 입력하세요]"
+          charAName: "성하람",
+          charAAppearance: "[성하람 APPEARANCE 프롬프트를 입력하세요]",
+          charBName: "서연화",
+          charBAppearance: "[서연화 APPEARANCE 프롬프트를 입력하세요]"
         }
       ],
 
-      // 5. TREASURE 앱 (지인 6명: 2열 × 3행 그리드)
+      // 5. TREASURE 앱 (지인 목록: 하단 블러 이름 오버레이 + 클릭 시 새 창 이동)
       treasures: [
-        { name: "아히", handle: "@AHEE02_", image: "treasure-01.jpg", url: "https://sinahee.github.io/AHI/" },
-        { name: "유한", handle: "@defined__be", image: "treasure-02.jpg", url: "https://defined.luv3r.me/" },
-        { name: "허거덩", handle: "@ouoeeee0", image: "treasure-03.jpg", url: "https://kyoon040300-lab.github.io/ouoeeee/" },
-        { name: "월영", handle: "@_wolyeong_", image: "treasure-04.jpg", url: "https://wolyeong.luv3r.me/" },
-        { name: "누리", handle: "@kyy_pup", image: "treasure-05.jpg", url: "https://kyypup.luv3r.me/" },
-        { name: "영일", handle: "@0x206f", image: "treasure-06.jpg", url: "https://0x206f-archive.vercel.app" }
+        { name: "아히", handle: "@AHEE02_", image: "friend-01.jpg", url: "https://sinahee.github.io/AHI/" },
+        { name: "유한", handle: "@defined__be", image: "friend-02.jpg", url: "https://defined.luv3r.me/" },
+        { name: "허거덩", handle: "@ouoeeee0", image: "friend-03.jpg", url: "https://kyoon040300-lab.github.io/ouoeeee/" },
+        { name: "월영", handle: "@_wolyeong_", image: "friend-04.jpg", url: "https://wolyeong.luv3r.me/" },
+        { name: "누리", handle: "@kyy_pup", image: "friend-05.jpg", url: "https://kyypup.luv3r.me/" },
+        { name: "영일", handle: "@0x206f", image: "friend-06.jpg", url: "https://0x206f-archive.vercel.app" },
+        { name: "먐미", handle: "@deary0urcat", image: "friend-07.jpg", url: "https://myammi.luv3r.me/" }
+      ],
+
+      // 6. MUSIC 앱 (추천곡 리스트 — 누르면 유튜브 링크로 바로 이동)
+      playlist: [
+        {
+          title: "TRACK 01 — 곡 제목을 입력하세요",
+          artist: "Artist Name",
+          cover: "music-01.jpg",
+          youtubeUrl: "https://www.youtube.com"
+        },
+        {
+          title: "TRACK 02 — 곡 제목을 입력하세요",
+          artist: "Artist Name",
+          cover: "music-02.jpg",
+          youtubeUrl: "https://www.youtube.com"
+        },
+        {
+          title: "TRACK 03 — 곡 제목을 입력하세요",
+          artist: "Artist Name",
+          cover: "music-03.jpg",
+          youtubeUrl: "https://www.youtube.com"
+        },
+        {
+          title: "TRACK 04 — 곡 제목을 입력하세요",
+          artist: "Artist Name",
+          cover: "music-04.jpg",
+          youtubeUrl: "https://www.youtube.com"
+        },
+        {
+          title: "TRACK 05 — 곡 제목을 입력하세요",
+          artist: "Artist Name",
+          cover: "music-05.jpg",
+          youtubeUrl: "https://www.youtube.com"
+        }
       ]
     };
 
     // ===============================================================
-    // OS NAVIGATION & STATE
+    // OS NAVIGATION & REAL-TIME LOCK SCREEN CLOCK
     // ===============================================================
     let navStack = ["lock"];
     let activePairIdx = 0;
 
     function syncClocks() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
+      const hours24 = now.getHours();
+      const hhPadded = String(hours24).padStart(2, "0");
       const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("topClock").textContent = `${Number(hh)}:${mm}`;
-      document.getElementById("lockBigTime").textContent = `${hh}:${mm}`;
+
+      // Status bar clock
+      document.getElementById("topClock").textContent = `${hours24}:${mm}`;
+
+      // Lock screen large digital clock & date
+      document.getElementById("lockClock").textContent = `${hhPadded}:${mm}`;
+
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dateStr = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+      document.getElementById("lockDate").textContent = dateStr;
     }
 
     function setScreen(screenId, recordHistory = true) {
@@ -1046,11 +1106,6 @@
     function unlockDevice() {
       navStack = ["home"];
       setScreen("home", false);
-    }
-
-    function lockDevice() {
-      navStack = ["lock"];
-      setScreen("lock", false);
     }
 
     function navigateTo(screenId) {
@@ -1110,11 +1165,11 @@
     }
 
     function burstStars(e) {
-      emitParticles(e, ["✦", "★", "✧"], ["#45B874", "#C83E3B", "#222222"]);
+      emitParticles(e, ["✦", "★", "✧"], ["#45B874", "#EAE4D7", "#C83E3B"]);
     }
 
     function burstHearts(e) {
-      emitParticles(e, ["♥", "♡"], ["#C83E3B", "#E87A90", "#D95B72"]);
+      emitParticles(e, ["♥", "♡", "🤍"], ["#C83E3B", "#F4A6B8", "#EAE4D7"]);
     }
 
     // ===============================================================
@@ -1160,15 +1215,17 @@
     function setupWallpapersAndProfile() {
       const base = SITE_DATA.imageFolder;
 
-      // Wallpapers & Home Photo Widget
+      // 1. Lock Screen Wallpaper
       const lockImg = document.getElementById("lockBgImg");
       lockImg.src = base + SITE_DATA.wallpapers.lockScreen;
       lockImg.onerror = () => { lockImg.style.display = "none"; };
 
+      // 2. Home Screen Separate Wallpaper
       const homeBg = document.getElementById("homeBgImg");
       homeBg.src = base + SITE_DATA.wallpapers.homeScreen;
       homeBg.onerror = () => { homeBg.style.display = "none"; };
 
+      // 3. Home Screen Horizontal Rectangular Photo Frame
       const homeWidget = document.getElementById("homeGalleryWidgetImg");
       const homeFallback = document.getElementById("homeGalleryFallback");
       homeWidget.src = base + SITE_DATA.wallpapers.homePhotoWidget;
@@ -1177,7 +1234,7 @@
         homeFallback.classList.remove("hidden");
       };
 
-      // Cortisol App
+      // 4. Cortisol App
       const c = SITE_DATA.cortisol;
       const avatarEl = document.getElementById("cortisolAvatarImg");
       const avatarFallback = document.getElementById("cortisolAvatarFallback");
@@ -1191,7 +1248,11 @@
       document.getElementById("cortisolXLink").href = c.twitterUrl;
       document.getElementById("cortisolDcHandle").textContent = c.discordHandle;
       document.getElementById("cortisolDcLink").href = c.discordUrl;
-      document.getElementById("cortisolBioContent").textContent = c.bio;
+
+      document.getElementById("cortisolAboutMe").textContent = c.aboutMe;
+      document.getElementById("cortisolConnection").textContent = c.connection;
+      document.getElementById("cortisolPersonality").textContent = c.personality;
+      document.getElementById("cortisolLoves").textContent = c.loves;
     }
 
     function renderCharacters() {
@@ -1204,23 +1265,20 @@
         item.type = "button";
         item.onclick = () => openCharSheet(idx);
         item.className =
-          "group widget-glass rounded-[20px] p-1.5 flex flex-col text-left active:scale-[0.96] transition cursor-pointer";
+          "group widget-dark rounded-[20px] p-1.5 flex flex-col text-left active:scale-[0.96] transition cursor-pointer";
 
         item.innerHTML = `
-          <div class="relative w-full aspect-square rounded-[15px] bg-[#DFD8C8] overflow-hidden mb-1.5 flex items-center justify-center">
+          <div class="relative w-full aspect-square rounded-[15px] bg-[#222226] overflow-hidden mb-1.5 flex items-center justify-center">
             <img
               src="${base + char.image}"
               alt="${char.name}"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
             />
-            <span class="hidden font-mono-ui text-[8px] text-[#5C5954] text-center px-1 break-all">${char.image}</span>
-            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#222222]/60 backdrop-blur-xs text-white font-mono-ui text-[7.5px] font-medium">
-              ${char.code}
-            </span>
+            <span class="hidden font-mono-ui text-[8px] text-[#9E998E] text-center px-1 break-all">${char.image}</span>
           </div>
           <div class="px-1 pb-0.5">
-            <p class="text-[11.5px] font-semibold text-[#222222] truncate">${char.name}</p>
+            <p class="text-[11.5px] font-semibold text-[#EAE4D7] truncate">${char.name}</p>
           </div>
         `;
         container.appendChild(item);
@@ -1229,13 +1287,12 @@
 
     function openCharSheet(idx) {
       const char = SITE_DATA.characters[idx];
-      document.getElementById("sheetCharCode").textContent = char.code;
       document.getElementById("sheetCharTitle").textContent = char.name;
 
       const thumb = document.getElementById("sheetCharThumb");
       thumb.src = SITE_DATA.imageFolder + char.image;
       thumb.onerror = () => {
-        thumb.src = `https://placehold.co/120x120/DFD8C8/222222?text=${encodeURIComponent(char.code)}`;
+        thumb.src = `https://placehold.co/120x120/222226/EAE4D7?text=${encodeURIComponent(char.name)}`;
       };
 
       document.getElementById("sheetAppearanceBox").textContent = char.appearance;
@@ -1248,26 +1305,22 @@
     }
 
     function renderPairView() {
-      const total = SITE_DATA.pairs.length;
       const pair = SITE_DATA.pairs[activePairIdx];
 
-      document.getElementById("pairIndexPill").textContent = `${activePairIdx + 1} / ${total}`;
       document.getElementById("pairCodeTag").textContent = pair.code;
       document.getElementById("pairNamesLabel").textContent = pair.couple;
       document.getElementById("pairNarrativeBox").textContent = pair.narrative;
 
-      // Dots
       const dotsWrap = document.getElementById("pairDotsWrap");
       dotsWrap.innerHTML = "";
       SITE_DATA.pairs.forEach((_, i) => {
         const dot = document.createElement("span");
         dot.className = i === activePairIdx
-          ? "w-3.5 h-1.5 rounded-full bg-[#C83E3B] transition-all"
-          : "w-1.5 h-1.5 rounded-full bg-[#E87A90]/40 transition-all";
+          ? "w-8 h-1.5 rounded-full bg-[#C83E3B] transition-all"
+          : "w-4 h-1.5 rounded-full bg-[#F4A6B8]/35 transition-all";
         dotsWrap.appendChild(dot);
       });
 
-      // Image
       const imgEl = document.getElementById("pairImageEl");
       const fbEl = document.getElementById("pairImageFallback");
       const path = SITE_DATA.imageFolder + pair.image;
@@ -1291,7 +1344,10 @@
     function openPairModal() {
       const pair = SITE_DATA.pairs[activePairIdx];
       document.getElementById("sheetPairHeading").textContent = `${pair.code} · ${pair.couple}`;
-      document.getElementById("sheetPairPromptBox").textContent = pair.prompt;
+      document.getElementById("sheetPairCharAName").textContent = `${pair.charAName} · APPEARANCE`;
+      document.getElementById("sheetPairCharABox").textContent = pair.charAAppearance;
+      document.getElementById("sheetPairCharBName").textContent = `${pair.charBName} · APPEARANCE`;
+      document.getElementById("sheetPairCharBBox").textContent = pair.charBAppearance;
       document.getElementById("pairSheetModal").classList.remove("hidden");
     }
 
@@ -1310,7 +1366,7 @@
         card.target = "_blank";
         card.rel = "noopener noreferrer";
         card.className =
-          "group relative aspect-square rounded-[24px] bg-[#DFD8C8] overflow-hidden shadow-[0_6px_18px_rgba(34,34,34,0.06)] block active:scale-[0.97] transition";
+          "group relative aspect-square rounded-[24px] bg-[#222226] border border-[#EAE4D7]/10 overflow-hidden shadow-md block active:scale-[0.97] transition";
 
         card.innerHTML = `
           <img
@@ -1320,18 +1376,55 @@
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
           />
           <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 text-center">
-            <span class="font-mono-ui text-[9px] text-[#5C5954]">${friend.image}</span>
+            <span class="font-mono-ui text-[9px] text-[#9E998E]">${friend.image}</span>
           </div>
-          <!-- Frosted Glass Bottom Blur Area for Name -->
+          <!-- Frosted Blur Bottom Overlay for Name -->
           <div class="treasure-frosted-footer absolute inset-x-0 bottom-0 pt-6 pb-3 px-3.5 flex items-end justify-between">
             <div class="min-w-0">
-              <p class="text-[13px] font-bold text-white leading-tight truncate">${friend.name}</p>
-              <p class="font-mono-ui text-[9.5px] text-white/75 truncate mt-0.5">${friend.handle || ""}</p>
+              <p class="text-[13px] font-bold text-[#EAE4D7] leading-tight truncate">${friend.name}</p>
+              <p class="font-mono-ui text-[9.5px] text-[#EAE4D7]/70 truncate mt-0.5">${friend.handle || ""}</p>
             </div>
             <span class="text-xs text-[#45B874] font-bold ml-1.5 shrink-0">↗</span>
           </div>
         `;
         container.appendChild(card);
+      });
+    }
+
+    function renderMusic() {
+      const container = document.getElementById("musicListContainer");
+      container.innerHTML = "";
+      const base = SITE_DATA.imageFolder;
+
+      SITE_DATA.playlist.forEach((track, idx) => {
+        const row = document.createElement("a");
+        row.href = track.youtubeUrl;
+        row.target = "_blank";
+        row.rel = "noopener noreferrer";
+        row.className =
+          "group widget-dark rounded-[22px] p-3 flex items-center gap-3.5 hover:border-[#45B874]/40 active:scale-[0.98] transition";
+
+        row.innerHTML = `
+          <div class="relative w-14 h-14 rounded-[14px] bg-[#222226] overflow-hidden shrink-0 flex items-center justify-center">
+            <img
+              src="${base + track.cover}"
+              alt="${track.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-mono-ui text-[10px] font-bold text-[#45B874]">0${idx + 1}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13.5px] font-bold text-[#EAE4D7] truncate group-hover:text-[#45B874] transition">${track.title}</p>
+            <p class="text-xs text-[#9E998E] truncate mt-0.5">${track.artist}</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-[#C83E3B]/15 text-[#C83E3B] flex items-center justify-center shrink-0 group-hover:bg-[#C83E3B] group-hover:text-white transition">
+            <svg class="w-3.5 h-3.5 translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </div>
+        `;
+        container.appendChild(row);
       });
     }
 
@@ -1342,6 +1435,7 @@
       renderCharacters();
       renderPairView();
       renderTreasure();
+      renderMusic();
     });
   </script>
 </body>
